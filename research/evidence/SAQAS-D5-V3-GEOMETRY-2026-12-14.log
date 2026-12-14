@@ -1,0 +1,49 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/sahyadri_saqas-42eacc5951cf1c22)
+
+running 1 test
+SAQAS_SECURITY_GEOMETRY_BEGIN
+profile_id=SAQAS-GOLDILOCKS-D5-POSEIDON2-AIR-SHA3-384-PCS-FS-V3
+extension_type=p3_field::extension::ExtField<p3_goldilocks::goldilocks::Goldilocks, 5, p3_field::extension::Binomial<p3_goldilocks::goldilocks::Goldilocks>>
+extension_degree=5
+base_field_modulus=18446744069414584321
+fri_field_log2_cardinality_floor=319
+trace_height=512
+trace_log2=9
+zk_committed_trace_height=1024
+main_width=318
+public_values=16
+has_main_next_row=true
+has_preprocessed_next_row=false
+fri_log_blowup=4
+fri_num_queries=160
+fri_log_final_poly_len=0
+fri_max_log_arity=1
+fri_commit_pow_bits=0
+fri_query_pow_bits=20
+random_codewords=5
+hiding_commit_budget_rows=330
+hiding_two_point_open_budget_rows=340
+hiding_open_budget_margin_rows=172
+air_constraints=2149
+air_max_constraint_degree=10
+quotient_chunks=32
+max_combo=2
+num_batched_functions=976
+ood_pow_bits=0
+batch_combination_pow_bits=0
+lookup_pow_bits=0
+collision_resistance_bits=192
+collision_resistance_status=ESTABLISHED
+collision_resistance_basis=NIST_IR_8547_TABLE_8
+collision_resistance_scope=SHA3_384_PRIMITIVE
+nist_sha3_384_collision_category=4
+nist_sha3_384_preimage_strength_bits=384
+nist_sha3_384_preimage_category=5
+primitive_security_category_scope=SHA3_384_ONLY
+profile_security_scope=SAQAS_D5_V3_RESEARCH
+SAQAS_SECURITY_GEOMETRY_END
+test signatureless_auth::tests::test_emit_source_derived_security_geometry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.01s
+

@@ -1,0 +1,20 @@
+{
+  "profile": "SAQAS-GOLDILOCKS-D5-POSEIDON2-AIR-SHA3-384-PCS-FS-V3",
+  "date": "2026-12-14",
+  "source_file": "src/signatureless_auth.rs",
+  "source_sha256": "35121ebaedcb07be4ff641a07700da403906f8fdf42beaf40fd2da317eb5274c",
+  "cargo_lock_sha256": "48b631d88ec280da27a562c9085def4f413fa04313863da0107531ff588d9432",
+  "geometry_log_sha256": "c0a47cbe75005b60b63a0bdfeb85e91ee47247998c57ad1ddbf4fe46e25d991b",
+  "full_test_log_sha256": "7eb03db2855bb7c944eb50d5b09b6a3f3cb76fc135d8f4df6be1895d440e7d31",
+  "geometry_test": "passed",
+  "full_unit_test_result": "passed",
+  "primitive_benchmark": {
+    "algorithm": "SHA3-384",
+    "collision_strength_classical_bits": 192,
+    "collision_category": 4,
+    "preimage_strength_classical_bits": 384,
+    "preimage_category": 5,
+    "source": "NIST IR 8547 Table 8"
+  },
+  "scope": "source-bound implementation and test evidence; not an end-to-end protocol audit"
+}

@@ -10,7 +10,7 @@
 
 use bincode::Options;
 use p3_air::{Air, AirBuilder, BaseAir, WindowAccess};
-use p3_field::extension::CubicTrinomialExtensionField;
+use p3_field::extension::BinomialExtensionField;
 use p3_field::{BasedVectorSpace, PackedValue, PrimeCharacteristicRing, PrimeField64};
 use p3_goldilocks::poseidon1::GOLDILOCKS_S_BOX_DEGREE;
 use p3_goldilocks::{
@@ -44,8 +44,8 @@ use sha3::{Digest, Sha3_384};
 // The shared Sahyadri STARK configuration remains unchanged.
 // ------------------------------------------------------------------
 
-// SAQAS-only cubic challenge field; shared circuits retain config::SignaturelessAuthEF.
-type SignaturelessAuthEF = CubicTrinomialExtensionField<F>;
+// SAQAS-only quintic challenge field; shared circuits retain config::SignaturelessAuthEF.
+type SignaturelessAuthEF = BinomialExtensionField<F, 5>;
 
 type SignaturelessAuthPacking = <F as p3_field::Field>::Packing;
 
@@ -69,7 +69,7 @@ impl SaqasSha3FieldHasher {
 fn saqas_sha3_hash_fields(domain: u8, values: &[F]) -> [F; SIGNATURELESS_AUTH_SHA3_DIGEST_ELEMS] {
     let mut hasher = Sha3_384::new();
 
-    hasher.update(b"SAQAS/PCS/MERKLE/SHA3-384/V2");
+    hasher.update(b"SAQAS/PCS/MERKLE/SHA3-384/V3");
     hasher.update([domain]);
     hasher.update((values.len() as u64).to_le_bytes());
 
@@ -159,7 +159,7 @@ impl CryptographicHasher<u8, [u8; 48]> for SaqasSha3TranscriptHasher {
         let bytes: Vec<u8> = input.into_iter().collect();
 
         let mut hasher = Sha3_384::new();
-        hasher.update(b"SAQAS/FIAT-SHAMIR/SHA3-384/V2");
+        hasher.update(b"SAQAS/FIAT-SHAMIR/SHA3-384/V3");
         hasher.update((bytes.len() as u64).to_le_bytes());
         hasher.update(&bytes);
 
@@ -170,7 +170,7 @@ impl CryptographicHasher<u8, [u8; 48]> for SaqasSha3TranscriptHasher {
 type SignaturelessAuthByteChallenger =
     SerializingChallenger64<F, HashChallenger<u8, SaqasSha3TranscriptHasher, 48>>;
 
-/// Adds support for the field-valued eight-limb Merkle cap.
+/// Adds support for the field-valued twelve-limb Merkle cap.
 ///
 /// SerializingChallenger64 already serializes Goldilocks field values
 /// canonically. This wrapper forwards each cap limb through that same
@@ -219,7 +219,7 @@ impl CanSample<F> for SignaturelessAuthChallenger {
     }
 }
 
-// D3 extension challenges are sampled coefficient-by-coefficient from the
+// D5 extension challenges are sampled coefficient-by-coefficient from the
 // SHA3-backed base-field byte stream.
 impl CanSample<SignaturelessAuthEF> for SignaturelessAuthChallenger {
     fn sample(&mut self) -> SignaturelessAuthEF {
@@ -269,7 +269,7 @@ fn new_signatureless_auth_challenger_for_domain(domain: &[u8]) -> SignaturelessA
 #[cfg(test)]
 fn new_signatureless_auth_challenger() -> SignaturelessAuthChallenger {
     new_signatureless_auth_challenger_for_domain(
-        b"SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-384-PCS-FS-V2",
+        b"SAQAS-GOLDILOCKS-D5-POSEIDON2-AIR-SHA3-384-PCS-FS-V3",
     )
 }
 
@@ -383,21 +383,21 @@ pub const DOMAIN_AUTH_BLOCK_2: u64 = AUTH_STAGE_BASE + 7;
 pub const DOMAIN_AUTH_PADDING: u64 = AUTH_STAGE_BASE + 8;
 
 pub const NUM_AUTH_PUBLIC_VALUES: usize = 16;
-pub const AUTH_TRACE_HEIGHT: usize = 256;
+pub const AUTH_TRACE_HEIGHT: usize = 512;
 
-// Machine-readable identity for the currently deployed SAQAS baseline.
+// Machine-readable identity for the D5 SAQAS research candidate.
 // This is a protocol identifier, NOT a claimed NIST security category.
 pub const SIGNATURELESS_AUTH_PROFILE_ID: &str =
-    "SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-384-PCS-FS-V2";
+    "SAQAS-GOLDILOCKS-D5-POSEIDON2-AIR-SHA3-384-PCS-FS-V3";
 
 pub const SIGNATURELESS_AUTH_FRI_LOG_BLOWUP: usize = 4;
 pub const SIGNATURELESS_AUTH_FRI_LOG_FINAL_POLY_LEN: usize = 0;
 pub const SIGNATURELESS_AUTH_FRI_MAX_LOG_ARITY: usize = 1;
-pub const SIGNATURELESS_AUTH_FRI_NUM_QUERIES: usize = 120;
+pub const SIGNATURELESS_AUTH_FRI_NUM_QUERIES: usize = 160;
 pub const SIGNATURELESS_AUTH_FRI_COMMIT_POW_BITS: usize = 0;
 pub const SIGNATURELESS_AUTH_FRI_QUERY_POW_BITS: usize = 20;
 pub const SIGNATURELESS_AUTH_FRI_BATCH_POW_BITS: usize = 0;
-pub const SIGNATURELESS_AUTH_FRI_RANDOM_CODEWORDS: usize = 3;
+pub const SIGNATURELESS_AUTH_FRI_RANDOM_CODEWORDS: usize = 5;
 
 // SAQAS AIR secret-range witness layout.
 // Seven secret words maximum per Poseidon2 input row.
@@ -995,10 +995,10 @@ where
 ///
 /// The magic value and format version prevent incompatible proof encodings
 /// from being interpreted as valid authorization proofs.
-pub const SIGNATURELESS_AUTH_PROOF_MAGIC: [u8; 8] = *b"SAQASV4\0";
-pub const SIGNATURELESS_AUTH_PROOF_VERSION: u16 = 3;
+pub const SIGNATURELESS_AUTH_PROOF_MAGIC: [u8; 8] = *b"SAQASV5\0";
+pub const SIGNATURELESS_AUTH_PROOF_VERSION: u16 = 4;
 
-/// Maximum serialized inner STARK proof accepted by SAQAS V2.
+/// Maximum serialized inner STARK proof accepted by SAQAS V3.
 /// This is a transport/resource bound, not a cryptographic parameter.
 pub const MAX_SIGNATURELESS_AUTH_STARK_PROOF_BYTES: usize = 4 * 1024 * 1024;
 
@@ -1140,7 +1140,7 @@ fn build_public_values(
 /// accommodates the stage-selector constraints in this AIR.
 fn build_signatureless_stark_config() -> SignaturelessAuthStarkConfig {
     build_signatureless_stark_config_for_domain(
-        b"SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-384-PCS-FS-V2",
+        b"SAQAS-GOLDILOCKS-D5-POSEIDON2-AIR-SHA3-384-PCS-FS-V3",
     )
 }
 
@@ -1443,21 +1443,21 @@ mod tests {
     fn test_named_signatureless_profile_parameters() {
         assert_eq!(
             SIGNATURELESS_AUTH_PROFILE_ID,
-            "SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-384-PCS-FS-V2"
+            "SAQAS-GOLDILOCKS-D5-POSEIDON2-AIR-SHA3-384-PCS-FS-V3"
         );
-        assert_eq!(AUTH_TRACE_HEIGHT, 256);
+        assert_eq!(AUTH_TRACE_HEIGHT, 512);
         assert_eq!(NUM_AUTH_PUBLIC_VALUES, 16);
         assert_eq!(SIGNATURELESS_AUTH_FRI_LOG_BLOWUP, 4);
         assert_eq!(SIGNATURELESS_AUTH_FRI_LOG_FINAL_POLY_LEN, 0);
         assert_eq!(SIGNATURELESS_AUTH_FRI_MAX_LOG_ARITY, 1);
-        assert_eq!(SIGNATURELESS_AUTH_FRI_NUM_QUERIES, 120);
+        assert_eq!(SIGNATURELESS_AUTH_FRI_NUM_QUERIES, 160);
         assert_eq!(SIGNATURELESS_AUTH_FRI_COMMIT_POW_BITS, 0);
         assert_eq!(SIGNATURELESS_AUTH_FRI_QUERY_POW_BITS, 20);
         assert_eq!(SIGNATURELESS_AUTH_FRI_BATCH_POW_BITS, 0);
-        assert_eq!(SIGNATURELESS_AUTH_FRI_RANDOM_CODEWORDS, 3);
+        assert_eq!(SIGNATURELESS_AUTH_FRI_RANDOM_CODEWORDS, 5);
         assert_eq!(
             <SignaturelessAuthEF as p3_field::BasedVectorSpace<F>>::DIMENSION,
-            3
+            5
         );
     }
 
@@ -1490,6 +1490,7 @@ mod tests {
         assert_eq!(floor_log2_power(F::ORDER_U64, 1), 63);
         assert_eq!(floor_log2_power(F::ORDER_U64, 2), 127);
         assert_eq!(floor_log2_power(F::ORDER_U64, 3), 191);
+        assert_eq!(floor_log2_power(F::ORDER_U64, 5), 319);
 
         let air = SignaturelessAuthAir::new();
 
@@ -1626,9 +1627,15 @@ mod tests {
             security_params.grinding.lookup_challenge
         );
 
-        println!("collision_resistance_bits=0");
-        println!("collision_resistance_status=NOT_ESTABLISHED");
-        println!("security_category=NOT_ESTABLISHED");
+        println!("collision_resistance_bits=192");
+        println!("collision_resistance_status=ESTABLISHED");
+        println!("collision_resistance_basis=NIST_IR_8547_TABLE_8");
+        println!("collision_resistance_scope=SHA3_384_PRIMITIVE");
+        println!("nist_sha3_384_collision_category=4");
+        println!("nist_sha3_384_preimage_strength_bits=384");
+        println!("nist_sha3_384_preimage_category=5");
+        println!("primitive_security_category_scope=SHA3_384_ONLY");
+        println!("profile_security_scope=SAQAS_D5_V3_RESEARCH");
         println!("SAQAS_SECURITY_GEOMETRY_END");
     }
 
@@ -1980,7 +1987,7 @@ mod tests {
             encode_signatureless_auth_proof(&sample).expect("canonical envelope encoding");
 
         let decoded =
-            decode_signatureless_auth_proof(&encoded).expect("canonical V2 envelope should decode");
+            decode_signatureless_auth_proof(&encoded).expect("canonical V3 envelope should decode");
 
         assert_eq!(decoded, sample);
 
