@@ -1,0 +1,35 @@
+   Compiling fri-soundness v0.1.0 (/home/surajdatir/sahyadri-saqas-soundness/crates/fri-soundness)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.85s
+     Running `target/debug/examples/saqas_d3_source_bound_report /home/surajdatir/sahyadri-saqas-soundness/reports/saqas-d3-source-binding-manifest.json`
+SAQAS D3 SOURCE-BOUND PROVEN MODEL
+Manifest: /home/surajdatir/sahyadri-saqas-soundness/reports/saqas-d3-source-binding-manifest.json
+Committed trace height: 512 (log2=9)
+FRI field floor bits: 191
+AIR constraints: 2149
+Quotient chunks: 32
+Batched functions: 840
+FRI batch-combination grinding: 0
+Collision resistance input: 0 bits of credit (NOT ESTABLISHED)
+
+========== UNIQUE DECODING ==========
+Regime: UniqueDecoding
+  air-composition          179.93055023 bits
+  deep-ali                 176.95552050 bits
+  low-degree-test          74.73234171 bits
+  batch-combination        168.28747300 bits
+  commitment-collision     0.00000000 bits
+Binding term with zero collision credit: commitment-collision (0.00000000 bits)
+
+========== LIST DECODING ==========
+Regime: ListDecoding { m: 256 }
+  air-composition          169.92773522 bits
+  deep-ali                 166.95270548 bits
+  low-degree-test          139.83109906 bits
+  batch-combination        138.86116993 bits
+  commitment-collision     0.00000000 bits
+Binding term with zero collision credit: commitment-collision (0.00000000 bits)
+
+P3-security composite with zero collision credit: 0.00000000 bits
+FULL SAQAS SECURITY: NOT ESTABLISHED
+NIST CATEGORY 1: NOT ESTABLISHED
+Reason: commitment-hash collision resistance, AIR-to-proximity reduction, and complete Fiat-Shamir QROM analysis remain open.

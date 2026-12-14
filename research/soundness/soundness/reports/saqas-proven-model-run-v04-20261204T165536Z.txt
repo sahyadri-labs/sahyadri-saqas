@@ -1,0 +1,55 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `target/debug/examples/saqas_proven_report`
+SAQAS — PINNED PROVEN-SOUNDNESS MODEL
+p3-security version:       0.8.0
+Trace polynomial domain:   256
+FRI blowup:                16
+FRI LDE domain:            4096
+AIR constraints:           2149
+AIR maximum degree:        10
+Quotient chunks:           32
+Maximum combo:             2
+Batched functions:         772
+Extension-field bits:      127
+Collision cap assumption:  128 bits
+OOD grinding:              0
+Batch grinding:            0
+FRI query grinding:        20
+
+WARNING:
+128-bit collision resistance is an explicit modelling assumption.
+It is NOT a verified Poseidon2 W8 security result.
+This calculation does NOT establish QROM or NIST Category 1 security.
+
+========== UNIQUE DECODING (UDR) ==========
+Regime: UniqueDecoding
+Attained bits: 74.71245847
+Error breakdown:
+  air-composition          115.93055023 bits
+  deep-ali                 113.95543512 bits
+  low-degree-test          74.71245847 bits
+  batch-combination        105.40941295 bits
+  commitment-collision     128.00000000 bits
+Binding term: low-degree-test (74.71245847 bits)
+
+========== LIST DECODING (LDR) ==========
+Regime: ListDecoding { m: 3 }
+Attained bits: 94.56666412
+Error breakdown:
+  air-composition          112.12319531 bits
+  deep-ali                 110.14808020 bits
+  low-degree-test          104.15725117 bits
+  batch-combination        94.56666412 bits
+  commitment-collision     128.00000000 bits
+Binding term: batch-combination (94.56666412 bits)
+
+========== COMBINED RESULT ==========
+Winning regime: ListDecoding { m: 3 }
+Binding component: batch-combination
+Binding component bits: 94.56666412
+P3-security attained bits: 94.56666412
+
+Interpretation:
+This is the p3-security 0.8.0 proven-model result
+under the explicitly supplied field/hash assumptions.
+It is not a post-quantum certificate or QROM proof.

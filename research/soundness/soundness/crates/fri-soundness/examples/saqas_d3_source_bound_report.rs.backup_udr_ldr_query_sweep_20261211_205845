@@ -1,0 +1,104 @@
+use p3_security::fri::FriRegime;
+use p3_security::report::RegimeReport;
+use p3_security::shape::{InstanceShape, StarkAirParams};
+use p3_security::stark::proven_security_report;
+use p3_security::GrindingSites;
+use serde_json::Value;
+use std::fs;
+
+fn get_usize(root: &Value, pointer: &str) -> usize {
+    root.pointer(pointer)
+        .and_then(Value::as_u64)
+        .and_then(|value| usize::try_from(value).ok())
+        .unwrap_or_else(|| panic!("missing or invalid integer at {pointer}"))
+}
+
+fn print_regime(name: &str, report: &RegimeReport) {
+    println!("\n========== {name} ==========");
+    println!("Regime: {:?}", report.regime);
+    for term in report.terms() {
+        println!("  {:24} {:.8} bits", term.label, term.bits.bits());
+    }
+    let binding = report.binding();
+    println!("Binding term with zero collision credit: {} ({:.8} bits)",
+        binding.label, binding.bits.bits());
+}
+
+fn main() {
+    let path = std::env::args().nth(1)
+        .expect("usage: saqas_d3_source_bound_report <source-binding-manifest.json>");
+    let raw = fs::read_to_string(&path).expect("read D3 source-binding manifest");
+    let root: Value = serde_json::from_str(&raw).expect("valid source-binding JSON");
+
+    assert_eq!(
+        root.pointer("/schema").and_then(Value::as_str),
+        Some("sahyadri.saqas.d3.source_binding_manifest.v1"),
+        "wrong manifest schema",
+    );
+    assert_eq!(
+        root.pointer("/protocol_profile/profile_id").and_then(Value::as_str),
+        Some("SAQAS-GOLDILOCKS-D3-POSEIDON2-W8-FRI-V3"),
+        "wrong SAQAS profile",
+    );
+    assert_eq!(
+        root.pointer("/security_assessment/collision_resistance_status").and_then(Value::as_str),
+        Some("NOT_ESTABLISHED"),
+        "this report intentionally refuses unverified collision credit",
+    );
+
+    let g = "/geometry/";
+    let fri = FriRegime {
+        log_blowup: get_usize(&root, &format!("{g}fri_log_blowup")),
+        num_queries: get_usize(&root, &format!("{g}fri_num_queries")),
+        log_final_poly_len: get_usize(&root, &format!("{g}fri_log_final_poly_len")),
+        max_log_arity: get_usize(&root, &format!("{g}fri_max_log_arity")),
+        commit_pow_bits: get_usize(&root, &format!("{g}fri_commit_pow_bits")),
+        query_pow_bits: get_usize(&root, &format!("{g}fri_query_pow_bits")),
+    };
+
+    let air = StarkAirParams {
+        num_constraints: get_usize(&root, &format!("{g}air_constraints")),
+        max_constraint_degree: get_usize(&root, &format!("{g}air_max_constraint_degree")),
+        num_quotient_chunks: get_usize(&root, &format!("{g}quotient_chunks")),
+        max_combo: get_usize(&root, &format!("{g}max_combo")),
+    };
+
+    let committed_height = get_usize(&root, &format!("{g}zk_committed_trace_height"));
+    assert!(committed_height.is_power_of_two(), "committed trace height must be a power of two");
+    let log_trace_length = committed_height.trailing_zeros() as usize;
+
+    let shape = InstanceShape {
+        log_trace_length,
+        modulus_bits: get_usize(&root, &format!("{g}fri_field_log2_cardinality_floor")),
+        // Zero means the hash collision term receives no security credit.
+        // It is not a claim that the real hash has zero-bit security.
+        collision_resistance: 0,
+        num_batched_functions: get_usize(&root, &format!("{g}num_batched_functions")),
+    };
+
+    let grinding = GrindingSites {
+        out_of_domain: get_usize(&root, &format!("{g}ood_pow_bits")),
+        batch_combination: get_usize(&root, &format!("{g}batch_combination_pow_bits")),
+        lookup_challenge: get_usize(&root, &format!("{g}lookup_pow_bits")),
+    };
+
+    println!("SAQAS D3 SOURCE-BOUND PROVEN MODEL");
+    println!("Manifest: {path}");
+    println!("Committed trace height: {committed_height} (log2={log_trace_length})");
+    println!("FRI field floor bits: {}", shape.modulus_bits);
+    println!("AIR constraints: {}", air.num_constraints);
+    println!("Quotient chunks: {}", air.num_quotient_chunks);
+    println!("Batched functions: {}", shape.num_batched_functions);
+    println!("FRI batch-combination grinding: {}", grinding.batch_combination);
+    println!("Collision resistance input: 0 bits of credit (NOT ESTABLISHED)");
+
+    let report = proven_security_report(&fri, &air, &shape, &[], &grinding);
+    print_regime("UNIQUE DECODING", &report.udr);
+    if let Some(ldr) = report.ldr.as_ref() {
+        print_regime("LIST DECODING", ldr);
+    }
+    println!("\nP3-security composite with zero collision credit: {:.8} bits", report.security_bits());
+    println!("FULL SAQAS SECURITY: NOT ESTABLISHED");
+    println!("NIST CATEGORY 1: NOT ESTABLISHED");
+    println!("Reason: commitment-hash collision resistance, AIR-to-proximity reduction, and complete Fiat-Shamir QROM analysis remain open.");
+}

@@ -1,0 +1,180 @@
+{
+  "d3_geometry_transcript": {
+    "path": "/tmp/saqas_d3_security_geometry.txt",
+    "selected_values": {
+      "air_constraints": "2149",
+      "air_max_constraint_degree": "10",
+      "base_field_modulus": "18446744069414584321",
+      "batch_combination_pow_bits": "0",
+      "collision_resistance_bits": "0",
+      "collision_resistance_status": "NOT_ESTABLISHED",
+      "extension_degree": "3",
+      "extension_type": "p3_field::extension::ExtField<p3_goldilocks::goldilocks::Goldilocks, 3, p3_field::extension::CubicTrinomial>",
+      "fri_commit_pow_bits": "0",
+      "fri_field_log2_cardinality_floor": "191",
+      "fri_log_blowup": "4",
+      "fri_log_final_poly_len": "0",
+      "fri_max_log_arity": "1",
+      "fri_num_queries": "60",
+      "fri_query_pow_bits": "20",
+      "has_main_next_row": "true",
+      "has_preprocessed_next_row": "false",
+      "hiding_commit_budget_rows": "126",
+      "hiding_open_budget_margin_rows": "124",
+      "hiding_two_point_open_budget_rows": "132",
+      "lookup_pow_bits": "0",
+      "main_width": "318",
+      "max_combo": "2",
+      "num_batched_functions": "840",
+      "ood_pow_bits": "0",
+      "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-W8-FRI-V3",
+      "public_values": "16",
+      "quotient_chunks": "32",
+      "random_codewords": "3",
+      "security_category": "NOT_ESTABLISHED",
+      "trace_height": "256",
+      "trace_log2": "8",
+      "zk_committed_trace_height": "512"
+    },
+    "sha256": "e038e64f0a45cb2b6b82993e356013491364853d002969bb87d02aa44ac7c8bc"
+  },
+  "existing_d3_manifest": {
+    "path": "/home/surajdatir/sahyadri-saqas-soundness/reports/saqas-d3-source-binding-manifest.json",
+    "sha256": "f8710f3852f062237eb538677f83485cb1d32a3eb9f95f4ebd8b8fbde6aaf080"
+  },
+  "generated_at_utc": "2026-12-11T10:53:13.916541+00:00",
+  "generic_output_space_analysis": {
+    "base_field_modulus": 18446744069414584321,
+    "collision_resistance_credited_to_certificate": 0,
+    "digest_codomain_cardinality": "18446744069414584321^4",
+    "generic_birthday_collision_work_exponent_ceiling": "127.99999999932819277014536242940250131237780398964429836582395285054386915043270",
+    "interpretation": "Generic birthday ceiling only. It is not a lower bound on actual Poseidon2 collision resistance and gives no assurance against structural or quantum attacks.",
+    "log2_digest_codomain_cardinality": "255.99999999865638554029072485880500262475560797928859673164790570108773830086541",
+    "quantum_collision_security": "NOT_ESTABLISHED",
+    "specialized_classical_security": "NOT_ESTABLISHED"
+  },
+  "merkle_geometry": {
+    "compression_type": "TruncatedPermutation<MmcsPerm, 2, 4, 8>",
+    "digest_field_elements": 4,
+    "fri_extension_degree": 3,
+    "fri_random_codewords": 3,
+    "leaf_hasher_type": "PaddingFreeSponge<MmcsPerm, 8, 4, 4>",
+    "mmcs_arity": 2,
+    "salt_field_elements": 4
+  },
+  "nist_assessment": {
+    "category_1": "NOT_ESTABLISHED",
+    "category_3": "NOT_ESTABLISHED",
+    "reason": "The output-space ceiling is not an attack analysis. Full-round Poseidon2 W8 classical/quantum collision security, the complete authorization soundness reduction, and Fiat-Shamir QROM security remain unproven.",
+    "reference_baselines": {
+      "category_1": "AES-128 key-search resources",
+      "category_2": "SHA-256/SHA3-256 collision-search resources",
+      "category_3": "AES-192 key-search resources"
+    }
+  },
+  "node_root": "/home/surajdatir/sahyadri-final/sahyadri",
+  "poseidon2_parameters": {
+    "full_rounds_per_half": 4,
+    "full_rounds_total": 8,
+    "native_fixed_vector_parity_test_present": true,
+    "parity_test_result": "PASS",
+    "partial_rounds_width_8": 22,
+    "round_constants_source": "p3-goldilocks 0.8.0; SAQAS AIR uses build_round_constants()",
+    "sbox_degree": 7,
+    "width": 8
+  },
+  "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-W8-FRI-V3",
+  "roles": [
+    {
+      "evidence": [
+        "native_poseidon2_w8",
+        "SignaturelessAuthAir / Poseidon2W8Air",
+        "domain-separated SAQAS stages"
+      ],
+      "primitive": "Goldilocks Poseidon2 W8",
+      "role": "secret commitment, address derivation, transaction authorization tag",
+      "security_status": "NOT_ESTABLISHED"
+    },
+    {
+      "evidence": [
+        "SignaturelessAuthValMmcs",
+        "MerkleTreeHidingMmcs",
+        "OS-seeded StdRng",
+        "SALT_ELEMS=4"
+      ],
+      "primitive": "PaddingFreeSponge<MmcsPerm, 8, 4, 4>",
+      "role": "main-trace Merkle leaf hashing",
+      "security_status": "NOT_ESTABLISHED"
+    },
+    {
+      "evidence": [
+        "SignaturelessAuthValMmcs",
+        "MerkleTreeHidingMmcs"
+      ],
+      "primitive": "TruncatedPermutation<MmcsPerm, 2, 4, 8>",
+      "role": "main-trace and FRI Merkle internal-node compression",
+      "security_status": "NOT_ESTABLISHED"
+    },
+    {
+      "evidence": [
+        "DuplexChallenger over Goldilocks",
+        "Poseidon2Goldilocks W8"
+      ],
+      "primitive": "DuplexChallenger<F, Perm, 8, 4>",
+      "role": "FRI Fiat-Shamir transcript challenger",
+      "security_status": "NOT_ESTABLISHED"
+    }
+  ],
+  "schema": "sahyadri.saqas.hash-surface-assessment.v1",
+  "scope": {
+    "ashwa_modified": false,
+    "chain_recursion_modified": false,
+    "dagknight_modified": false,
+    "node_runtime_modified": false,
+    "o1_dag_modified": false
+  },
+  "source_hashes": {
+    "Cargo.lock": {
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965",
+      "size_bytes": 196716
+    },
+    "Cargo.toml": {
+      "sha256": "99b0fb44de9ff9b1b9e96228f9ac2aaaa63d08c23250a0fe5228b15b846ae9a3",
+      "size_bytes": 15976
+    },
+    "cargo_registry/p3-goldilocks-0.8.0/src/poseidon1.rs": {
+      "sha256": "91ace89967bd482649681bc5d0073dc18bed4cb0a80d81a34979dce39ec87285",
+      "size_bytes": 35523
+    },
+    "cargo_registry/p3-goldilocks-0.8.0/src/poseidon2.rs": {
+      "sha256": "f6154a75152391481a44d6bd9ed3dc540ed2001bbdba323c278c2ff61430faa4",
+      "size_bytes": 41639
+    },
+    "crypto/plonky3/src/config.rs": {
+      "sha256": "91dfb36afecbc7b1dc408e51d47788fbf33eb4e05b2fc1b539c269ade3ff5b7d",
+      "size_bytes": 4995
+    },
+    "crypto/plonky3/src/signatureless_auth.rs": {
+      "sha256": "64dc26828ae6a7bcf7d6d05b2d87266d70a82839860411f256dca1be08fc86fd",
+      "size_bytes": 58732
+    },
+    "crypto/plonky3/src/smt_stark/poseidon2_batch.rs": {
+      "sha256": "0145e1da2d9b286e9795890027ff81118c7071033cda35e374ad18ee11f1ebe4",
+      "size_bytes": 3966
+    }
+  },
+  "source_types": {
+    "Challenger": "DuplexChallenger<F, Perm, 8, 4>",
+    "F": "Goldilocks",
+    "MmcsPerm": "Poseidon2Goldilocks<8>",
+    "MyCompress": "TruncatedPermutation<MmcsPerm, 2, 4, 8>",
+    "MyHash": "PaddingFreeSponge<MmcsPerm, 8, 4, 4>",
+    "Perm": "Poseidon2Goldilocks<8>",
+    "SignaturelessAuthEF": "CubicTrinomialExtensionField<F>"
+  },
+  "test_summary": {
+    "failed": 0,
+    "ignored": 0,
+    "passed": 23
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "assessment_status": "THEOREM_APPLICABILITY_REVIEW_NOT_A_CERTIFICATION",
+  "assumptions": {
+    "air_to_proximity_reduction_verified": false,
+    "apply_query_grinding": true,
+    "degree_domain_verified": false,
+    "delta": 0.7,
+    "eta": 0.020833333333333332,
+    "exact_protocol_variant_verified": false,
+    "m": 3
+  },
+  "claim_boundary": "The current working RS tuple fails a mathematical precondition of the cited provable FRI theorem. No numeric FRI bound or end-to-end security level is asserted.",
+  "end_to_end_assessment": {
+    "air_to_fri_proximity_reduction": "OPEN",
+    "authorization_forgery_game": "NOT_FORMALIZED",
+    "key_entropy_analysis": "OPEN",
+    "nist_category_1": "NOT_ESTABLISHED",
+    "poseidon2_quantum_cryptanalysis": "OPEN",
+    "post_quantum_security_bits": null,
+    "zero_knowledge_theorem": "NOT_ESTABLISHED"
+  },
+  "fiat_shamir": {
+    "bound": "epsilon_FS <= Q * epsilon_RBR + 3 * (Q^2 + 1) / 2^kappa",
+    "missing_inputs": [
+      "Applicable RBR bound",
+      "Global adversary RO query bound Q",
+      "Exact RO output length kappa",
+      "Proof of BCS protocol hypotheses"
+    ],
+    "status": "NOT_NUMERICALLY_EVALUATED"
+  },
+  "fri_parameters": {
+    "assumed_degree_bound": 128,
+    "field_modulus": 18446744069414584321,
+    "log_blowup": 4,
+    "log_final_poly_len": 0,
+    "max_log_arity": 1,
+    "num_queries": 60,
+    "query_pow_bits": 20,
+    "trace_height": 128
+  },
+  "quantum_random_oracle_model": {
+    "status": "NOT_ESTABLISHED"
+  },
+  "schema": "sahyadri.saqas.fri-theorem-applicability.v3",
+  "source_manifest": {
+    "git_branch": "research/dagknight-v0",
+    "git_head": "9ec0af376f95d01e274a9d97692eff5d7120a968",
+    "path": "reports/saqas-source-manifest.json",
+    "source_checks": {
+      "fri_parameter_drift": [],
+      "missing_markers": [],
+      "missing_source_files": []
+    },
+    "source_files": {
+      "Cargo.lock": {
+        "sha256": "b2992e8e0071b646ba996cd9243dc5df879ba86f6f6809cef83509e05574cd3b",
+        "size_bytes": 196707
+      },
+      "Cargo.toml": {
+        "sha256": "99b0fb44de9ff9b1b9e96228f9ac2aaaa63d08c23250a0fe5228b15b846ae9a3",
+        "size_bytes": 15976
+      },
+      "crypto/plonky3/Cargo.toml": {
+        "sha256": "c5fbf60b4aff697a4a6b81eb142695d3b70b64be3986828a4ebd7d9be4823e91",
+        "size_bytes": 2461
+      },
+      "crypto/plonky3/src/config.rs": {
+        "sha256": "91dfb36afecbc7b1dc408e51d47788fbf33eb4e05b2fc1b539c269ade3ff5b7d",
+        "size_bytes": 4995
+      },
+      "crypto/plonky3/src/signatureless_auth.rs": {
+        "sha256": "086e6476ab6e4c11ae0a0be740a273e9a66194f9deb03cb8527aff2ef89c979d",
+        "size_bytes": 49013
+      },
+      "crypto/plonky3/src/smt_stark/poseidon2_batch.rs": {
+        "sha256": "0145e1da2d9b286e9795890027ff81118c7071033cda35e374ad18ee11f1ebe4",
+        "size_bytes": 3966
+      }
+    },
+    "working_tree_dirty": true
+  },
+  "supersedes": "v2 numeric result withdrawn: theorem precondition k <= n/2 fails under the assumed degree/domain tuple",
+  "theorem_applicability_audit": {
+    "air_to_proximity_reduction_verified": false,
+    "all_applicability_obligations_verified": false,
+    "assumed_degree_bound": 128,
+    "checked_condition": "|L0|=2^11, d0=2^7, 2k=14 <= n=11",
+    "configured_query_pow_bits": 20,
+    "degree_bound_log2_k": 7,
+    "degree_domain_verified": false,
+    "delta": 0.7,
+    "domain_log2_n": 11,
+    "domain_size": 2048,
+    "eta": 0.020833333333333332,
+    "exact_protocol_variant_verified": false,
+    "failed_mathematical_preconditions": [
+      "RS degree condition k <= n/2 fails: k=7, n=11, so 7 <= 5.5 is false"
+    ],
+    "field_domain_error_log2": null,
+    "inverse_error_exponent_bits": null,
+    "m": 3,
+    "mathematical_rs_preconditions_pass": false,
+    "numeric_bound_emitted": false,
+    "query_count": 60,
+    "query_error_log2_with_grinding": null,
+    "query_error_log2_without_grinding": null,
+    "required_condition": "|L0|=2^n, d0=2^k, k <= n/2",
+    "rs_code_rate": 0.0625,
+    "status": "THEOREM_MATHEMATICAL_PRECONDITION_FAIL",
+    "theorem": "Block and Tiwari, On the Concrete Security of Non-interactive FRI, IACR ePrint 2024/1161, Theorem 1",
+    "theorem_applicable_under_current_assumptions": false,
+    "theorem_rbr_error_log2_upper_bound": null,
+    "trace_height": 128,
+    "unresolved_implementation_obligations": [
+      "The actual RS degree bound and LDE domain have not been verified from the pinned PCS source; degree_bound = trace_height is only a working assumption.",
+      "Exact deployed HidingFriPcs / FRI implementation, batching, transcript and grinding have not been shown to match the theorem's protocol model.",
+      "No proof shows every false SAQAS authorization induces an oracle at least delta-far from the stated Reed-Solomon code.",
+      "Audit whether the deployed PCS uses batching or other optimizations excluded from the paper's unbatched FRI analysis.",
+      "Query grinding contributes only if the implementation matches the paper's query-phase grinding construction."
+    ]
+  }
+}

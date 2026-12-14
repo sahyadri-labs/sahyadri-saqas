@@ -1,0 +1,408 @@
+{
+  "migration_date": "2026-12-14",
+  "source_repository_path": "/home/surajdatir/sahyadri-saqas-soundness",
+  "source_repository_remote": "git@github.com:sahyadri-labs/sahyadri-saqas-soundness.git",
+  "source_branch": "main",
+  "source_head": "fe5c7f9861cf51b170ca6a5c5466fb49156ea503",
+  "source_origin_main": "ab0e0dcaa2a277593dd9b8d410deef8d252f69bc",
+  "source_working_tree_status": "## main...origin/main [ahead 6, behind 1]\n M README.md\n M contracts/fri-bound-v1.0.0.md\n M crates/fri-soundness/Cargo.toml\n M crates/fri-soundness/examples/report.rs\n M crates/fri-soundness/src/lib.rs\n M docs/fri-soundness-derivation.md\n?? certificates/\n?? contracts/fri-bound-v2.0.0.md\n?? contracts/fri-bound-v3.0.0.md\n?? contracts/saqas-proven-model-v4.0.0.md\n?? crates/fri-soundness/examples/saqas_d3_source_bound_report.rs\n?? crates/fri-soundness/examples/saqas_d3_source_bound_report.rs.backup_udr_ldr_query_sweep_20261211_205845\n?? crates/fri-soundness/examples/saqas_proven_report.rs\n?? docs/SAQAS-Soundness-Certificate-v0.2.md\n?? docs/SAQAS-Soundness-Certificate-v0.3.md\n?? docs/SAQAS-Soundness-Certificate-v0.4.md\n?? docs/SAQAS-Soundness-Certificate-v0.4.md.bak-v04-cubic-mask\n?? docs/SAQAS-Soundness-Certificate-v0.4.md.bak-v04-lock-provenance\n?? docs/proven-model-derivation-v0.4.md\n?? docs/source-pinned-implementation-review.md\n?? reports/\n?? scripts/",
+  "migration_method": "Current working-tree snapshot plus Git history bundle",
+  "included_uncommitted_and_untracked_files": true,
+  "excluded_generated_directories": [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".venv",
+    "__pycache__",
+    "node_modules",
+    "target",
+    "venv"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 218,
+      "sha256": "27f47eb9c483cb9f2d3f20417c0bc00a6f1879a3a060b78d5f939f532b3b6aec"
+    },
+    {
+      "path": "CITATION.cff",
+      "size": 318,
+      "sha256": "41faabe15b5a6e0907cce254f3366407c6334e40feeb8e064310fa815af78c1c"
+    },
+    {
+      "path": "Cargo.lock",
+      "size": 5022,
+      "sha256": "7651c78ee1708fdfe5c1fbbb03f1b789bf4e2f22b73a580c420fc7fe7bd9af47"
+    },
+    {
+      "path": "Cargo.toml",
+      "size": 437,
+      "sha256": "6738477632bab91e7b914364432ad16beca47eb8561cb236020d051252b09d7b"
+    },
+    {
+      "path": "LICENSE",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "size": 145,
+      "sha256": "845dcb24826ca99f7ba1f63a8729f7a7fbebec8037bc080b09f9791f9a8fb9de"
+    },
+    {
+      "path": "README.md",
+      "size": 2034,
+      "sha256": "6b138b775f630a4108236e2349b30f13fb4109cb4d4e38826b31335c1c6d2ac6"
+    },
+    {
+      "path": "certificates/SAQAS-HASH-SURFACE-ASSESSMENT-NOT-ESTABLISHED-20261211T105313Z.md",
+      "size": 2821,
+      "sha256": "067f84319974d94e20ca0065e9d628438f3997a9d9e16acdd37a48d7945ec2d0"
+    },
+    {
+      "path": "certificates/SAQAS-PQ1-ASSESSMENT-NOT-ESTABLISHED-20261211T104644Z.md",
+      "size": 3668,
+      "sha256": "64844a53bdadc24987d340a278d5ef39911ac7559fbfd4c0fa707505a294309a"
+    },
+    {
+      "path": "certificates/SAQAS-SOUNDNESS-EVIDENCE-2026-12-14.md",
+      "size": 6144,
+      "sha256": "d4cea379e91900950fb9ace8e074859a54474632461442119224d3fa2517113c"
+    },
+    {
+      "path": "contracts/fri-bound-v1.0.0.md",
+      "size": 2740,
+      "sha256": "2c50a7f1377e2b4d0eacadb25121d16ca69f14ff397aec011c30c72462035846"
+    },
+    {
+      "path": "contracts/fri-bound-v2.0.0.md",
+      "size": 2235,
+      "sha256": "0d7d9e53507d2d4355ac84507c62c1e4d14d954742585012d52e725cbab544c6"
+    },
+    {
+      "path": "contracts/fri-bound-v3.0.0.md",
+      "size": 1086,
+      "sha256": "689260d37307e5656f33183e6d1a569413374e5473ef4300bd33fa9c6affa428"
+    },
+    {
+      "path": "contracts/saqas-proven-model-v4.0.0.md",
+      "size": 2083,
+      "sha256": "af1e6d549dcc074b6e9a269845d9aa2b773cbec3384ff8a2bbc18342afab03b2"
+    },
+    {
+      "path": "crates/air-audit/Cargo.toml",
+      "size": 129,
+      "sha256": "70dc1842465fe7a66008181fc6b5465764da49ef70eca73c99ea627dab607b12"
+    },
+    {
+      "path": "crates/air-audit/src/lib.rs",
+      "size": 66,
+      "sha256": "72fe5f962f33d3377f2163c357d8a920b71f814f33aab2ad77e117b5eaceeba4"
+    },
+    {
+      "path": "crates/fri-soundness/Cargo.toml",
+      "size": 269,
+      "sha256": "9daa7a69b0764a115342562de6ce1cdf357169b2a80f9dfe3823def122f9f140"
+    },
+    {
+      "path": "crates/fri-soundness/examples/report.rs",
+      "size": 4047,
+      "sha256": "094b6c14a94c14f7ef1660473482e85fe97266de77a89740a42c272cc39f03f6"
+    },
+    {
+      "path": "crates/fri-soundness/examples/saqas_d3_source_bound_report.rs",
+      "size": 7924,
+      "sha256": "8aec2e352f1106942179b62ce210b4ca1dfae524737b02105665bbbed529e3ea"
+    },
+    {
+      "path": "crates/fri-soundness/examples/saqas_d3_source_bound_report.rs.backup_udr_ldr_query_sweep_20261211_205845",
+      "size": 4782,
+      "sha256": "c26c4262dcd576c6d0ae10d618a2eef12787948cdcf83992169503d0eecb5eb9"
+    },
+    {
+      "path": "crates/fri-soundness/examples/saqas_proven_report.rs",
+      "size": 3898,
+      "sha256": "965d7dfb08134465bdcfe24c441ede7b5f72b3323dcf94c7817a053a5cdf64e1"
+    },
+    {
+      "path": "crates/fri-soundness/src/lib.rs",
+      "size": 16870,
+      "sha256": "c2e1d96c48e473c87cab8207f0184eea0e2c129d3a5fc4d91ec355383ece47a6"
+    },
+    {
+      "path": "crates/poseidon2-assumptions/Cargo.toml",
+      "size": 141,
+      "sha256": "eea0d94df2916f894db74a7d2b949dc9e54a5e54f42c70d2908f749ab74d7598"
+    },
+    {
+      "path": "crates/poseidon2-assumptions/src/lib.rs",
+      "size": 174,
+      "sha256": "0b0dc5dda719e80e0bb62856dc8d92af59e6f406836c36af7f62c699096db760"
+    },
+    {
+      "path": "docs/SAQAS-Soundness-Certificate-v0.2.md",
+      "size": 8851,
+      "sha256": "96f2ebcb86ccdaed534c8334d97db6d92f9cf32252e4b07687cbbcc8f4c6d7d6"
+    },
+    {
+      "path": "docs/SAQAS-Soundness-Certificate-v0.3.md",
+      "size": 4448,
+      "sha256": "01716be21d6f1d0cb437e27f5cd2ad5f9eb6b1939f482d3733d09f5c1dc28f0f"
+    },
+    {
+      "path": "docs/SAQAS-Soundness-Certificate-v0.4.md",
+      "size": 13906,
+      "sha256": "e3fc7a17646152c58963c446c1958897306faca32031b5b196daceeab9d4341e"
+    },
+    {
+      "path": "docs/SAQAS-Soundness-Certificate-v0.4.md.bak-v04-cubic-mask",
+      "size": 13248,
+      "sha256": "6a6a65f84242d8df8f044875472aa38cd18facbdb04e62547658ebc089f93780"
+    },
+    {
+      "path": "docs/SAQAS-Soundness-Certificate-v0.4.md.bak-v04-lock-provenance",
+      "size": 13248,
+      "sha256": "6a6a65f84242d8df8f044875472aa38cd18facbdb04e62547658ebc089f93780"
+    },
+    {
+      "path": "docs/fri-soundness-derivation.md",
+      "size": 3863,
+      "sha256": "95443b6328847b99c2189d1886a5b28d1ff3cf96a51d9f000f143c3e9f112f69"
+    },
+    {
+      "path": "docs/proven-model-derivation-v0.4.md",
+      "size": 3969,
+      "sha256": "dfa1c8657f621ba63364f67921ff5ea4ff7565f9420191f2eca8958479a54459"
+    },
+    {
+      "path": "docs/security-boundary.md",
+      "size": 707,
+      "sha256": "91a78ff2472da929d13dc385384b7fc569249e8abe7d34862218fbfe5e80451e"
+    },
+    {
+      "path": "docs/source-pinned-implementation-review.md",
+      "size": 2449,
+      "sha256": "be35a90390560c9b10a19fd2b132d3a513e18944cf10b59de54178c1318a69bb"
+    },
+    {
+      "path": "reports/archive/saqas-fri-bound-v2-invalidated.json",
+      "size": 4525,
+      "sha256": "814e533b0ade897c034d1e574b72dcd197d7d5e4896199b7fe9f6c6cb262c341"
+    },
+    {
+      "path": "reports/production-crypto-audit-v04.txt",
+      "size": 40355,
+      "sha256": "75ae00e7cfcb70c9d35e00d86a98b4fe4eea097eb37a6ece841ba4b56d6126b4"
+    },
+    {
+      "path": "reports/production-node-soundness-audit-v05.txt",
+      "size": 388856,
+      "sha256": "294d8df423372ab3b802f2f0522cfa23d60c174938d6e1006b7f3be5a2027690"
+    },
+    {
+      "path": "reports/saqas-cat3-node-binding-manifest.json",
+      "size": 5483,
+      "sha256": "e460e14b60808f8a4323781824bd29e2df51ea07ecb0a9f5c8c47ca689f59911"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261211T102635Z.lock",
+      "size": 196716,
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261211T104640Z.lock",
+      "size": 196716,
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261211T151948Z.lock",
+      "size": 196716,
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261211T152901Z.lock",
+      "size": 196716,
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261211T155455Z.lock",
+      "size": 196716,
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261214T043923Z.lock",
+      "size": 196814,
+      "sha256": "2d304aa61436a7ad8fba4e16ebb4391390e0775afb1e41f3f53e7a4178fc1992"
+    },
+    {
+      "path": "reports/saqas-d3-production-Cargo-lock-20261214T044154Z.lock",
+      "size": 196814,
+      "sha256": "2d304aa61436a7ad8fba4e16ebb4391390e0775afb1e41f3f53e7a4178fc1992"
+    },
+    {
+      "path": "reports/saqas-d3-source-binding-manifest.json",
+      "size": 9511,
+      "sha256": "ee9e01c67f100cf1140178cbb7b2c1d5d1d9e1aefe3a02c0ad6caf10b10a32aa"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261211T102635Z.txt",
+      "size": 1682,
+      "sha256": "a10b61e0d024362d997fe4385aa20104254d5d0f0b4f7968ab2a9229b07f6d64"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261211T104640Z.txt",
+      "size": 1583,
+      "sha256": "03cc23d8759b0fa3d97b6b984de8812df5755a222401b4512cf1c7e671181253"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261211T151948Z.txt",
+      "size": 1583,
+      "sha256": "445cb42be424e4793ff9f82b39e5e8be06bad7425b185caa9a5815d3754a2e2e"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261211T152901Z.txt",
+      "size": 9602,
+      "sha256": "31914c6a7560cb3e1b49a0114234ae57ded520354fdf4bfb66dae1ae3fa93d58"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261211T155455Z.txt",
+      "size": 5203,
+      "sha256": "b757e53682cbd4a1c3a9b3c75ff3ee02641fe5df2a883666ede1692396790a16"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261214T043923Z.txt",
+      "size": 1965,
+      "sha256": "edbdd8cba96a58bd6a78b0b35c02fea7de06994fe0500e0b9352ee5b3ef87ab1"
+    },
+    {
+      "path": "reports/saqas-d3-source-bound-model-20261214T044154Z.txt",
+      "size": 5200,
+      "sha256": "8fe53d3a8eaa14a710462cf323459aadf506cbb47216281cb14f318c151eb55e"
+    },
+    {
+      "path": "reports/saqas-fri-bound-v2.json",
+      "size": 483,
+      "sha256": "41a802de35c16b960a28875664a75b681d39cf3f019be021743a5fc52632153a"
+    },
+    {
+      "path": "reports/saqas-fri-bound-v3.json",
+      "size": 5047,
+      "sha256": "f4bb9cc6fee3184910399e6e11bf6f0f0723c46f0ddc90b9153ebb1e30466432"
+    },
+    {
+      "path": "reports/saqas-hash-surface-assessment-20261211T105313Z.json",
+      "size": 6917,
+      "sha256": "2161cd95f73042ad1e6a278ded9743e1694e4105ddb685f1463d09abe76ac077"
+    },
+    {
+      "path": "reports/saqas-model-Cargo.lock",
+      "size": 196707,
+      "sha256": "b2992e8e0071b646ba996cd9243dc5df879ba86f6f6809cef83509e05574cd3b"
+    },
+    {
+      "path": "reports/saqas-pq1-evidence-assessment-20261211T104644Z.json",
+      "size": 5146,
+      "sha256": "042b49c5938ac83ee6e73d8c62bdb27c17fe03a51885c1d0ed6a0f945e194a31"
+    },
+    {
+      "path": "reports/saqas-proven-model-run-v04-20261204T163845Z.txt",
+      "size": 1938,
+      "sha256": "914a69f3f5b2324c50615a47721021743493157823a6d37384b4552de3876ed0"
+    },
+    {
+      "path": "reports/saqas-proven-model-run-v04-20261204T165536Z.txt",
+      "size": 1938,
+      "sha256": "1ec4d0ca06a632efa83c8d6e4a1f3b7c39448290d1108b6c1afc8fc1b147670e"
+    },
+    {
+      "path": "reports/saqas-proven-security-v04.json",
+      "size": 8672,
+      "sha256": "eb781005c9880009c0c8fa62547101a8fa469480958dd3ee19a9195089868f4a"
+    },
+    {
+      "path": "reports/saqas-source-manifest.json",
+      "size": 6880,
+      "sha256": "83ca3b0139a81e3af6ce112e809531e7e920714fcd2c6da0bb9037b9723a407f"
+    },
+    {
+      "path": "scripts/cleanup_main_bak_files.sh",
+      "size": 1033,
+      "sha256": "e2ef5dd37650de19f26725cd5acb37dee477e1c31978074ff188f7c491644144"
+    },
+    {
+      "path": "scripts/generate_saqas_cat3_node_binding_manifest.py",
+      "size": 7766,
+      "sha256": "4a758018b35ca713387b77b46bd047d3fdf17f7e8f208a54f9c3432c8b202010"
+    },
+    {
+      "path": "scripts/generate_saqas_d3_source_binding_manifest.py",
+      "size": 12231,
+      "sha256": "a295a27854cd0b713c027649ef6a0ef1952368d72b07e790756b862af13e1168"
+    },
+    {
+      "path": "scripts/generate_saqas_d3_source_binding_manifest.py.backup_current_sha3_profile_20261211_212159",
+      "size": 12222,
+      "sha256": "40c905f14b283720ac1b699cfe6d3bf71196861379b78eaa90748ecfb9a6dfe4"
+    },
+    {
+      "path": "scripts/generate_saqas_hash_surface_assessment.py",
+      "size": 17506,
+      "sha256": "43a987c27da69ff61a0f26c0cf8257a75e4517f3ad9ff3558e4530f527ff5cc3"
+    },
+    {
+      "path": "scripts/generate_saqas_hash_surface_assessment.py.bak-trailing-comma-20261211T105309Z",
+      "size": 17300,
+      "sha256": "c5c00dc943f67d302e137b32826daaa86eaf78cd037632916e3567fae8a74a67"
+    },
+    {
+      "path": "scripts/generate_saqas_pq1_evidence_assessment.py",
+      "size": 13402,
+      "sha256": "32b28e92f2b1ca1be01e8c8fb2055857bc0acf4e6cc3b486e6de627de35304b8"
+    },
+    {
+      "path": "scripts/generate_saqas_v04_report.py",
+      "size": 11788,
+      "sha256": "2748acef3764f1a58f3afdf00a120b9bf9dafde6e38b6e01f2a68eff4f661643"
+    },
+    {
+      "path": "scripts/generate_saqas_v04_report.py.bak-v04-lock-provenance",
+      "size": 10869,
+      "sha256": "cb31f7ee887d60791713ae7dc03eef4986174b749132241b9a6bb91003f7cd3c"
+    },
+    {
+      "path": "scripts/generate_saqas_v04_report.py.bak-v04-toml-check",
+      "size": 9845,
+      "sha256": "5ca74c652b78382cfc85ed47ca9493d0446015b1874e58d064cbde9822bfa47d"
+    },
+    {
+      "path": "scripts/generate_source_manifest.py",
+      "size": 6102,
+      "sha256": "26c1025dd2455fa5dd28fc2232d21da51213f10b46433dd411da6f843156db7a"
+    },
+    {
+      "path": "scripts/run_saqas_d3_source_bound_report.py",
+      "size": 2295,
+      "sha256": "f5293b5e578b0c77765c81d2b6b59a2c47678620dff9ae6cc2e5b81a48820ff4"
+    },
+    {
+      "path": "scripts/run_saqas_proven_model_v04.sh",
+      "size": 2102,
+      "sha256": "e7832653fe24619397b17a00639a1a385c59b9310242d9d14db320e005990767"
+    },
+    {
+      "path": "scripts/run_saqas_proven_model_v04.sh.bak-v04-lock-provenance",
+      "size": 1591,
+      "sha256": "6abbfc0beff53697924282a6837e0dfcc3e1a0461d2eb5475f80809449a4d7b1"
+    },
+    {
+      "path": "scripts/verify_saqas_v04.py",
+      "size": 3793,
+      "sha256": "b464476fe04eb4ea0ec7ba7675b245b4348a97d3fba19fe007c804401a708d0b"
+    },
+    {
+      "path": "scripts/verify_saqas_v04.py.bak-v04-lock-provenance",
+      "size": 2713,
+      "sha256": "1d876ccad0588bd0905f6146c74635374fa9eee2bd78148e9d38b85cf8c691b8"
+    }
+  ]
+}

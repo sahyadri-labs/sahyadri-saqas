@@ -1,0 +1,777 @@
+
+========== REPOSITORY IDENTITY ==========
+Repo: /home/surajdatir/sahyadri-final/sahyadri
+/home/surajdatir/sahyadri-final/sahyadri
+9ec0af376f95d01e274a9d97692eff5d7120a968
+research/dagknight-v0
+ M Cargo.lock
+ M Cargo.toml
+ M bridge/src/stratum_listener.rs
+ M cli/src/cli.rs
+ M cli/src/extensions/transaction.rs
+ M cli/src/helpers.rs
+ M cli/src/modules/monitor.rs
+ M cli/src/modules/pskb.rs
+ M cli/src/modules/rpc.rs
+ M components/consensusmanager/src/session.rs
+ M consensus/benches/check_scripts.rs
+ M consensus/benches/parallel_muhash.rs
+ M consensus/client/src/lib.rs
+ M consensus/client/src/registry_unit.rs
+ M consensus/client/src/serializable/numeric.rs
+ M consensus/client/src/serializable/string.rs
+ M consensus/client/src/transaction.rs
+ M consensus/core/benches/serde_benchmark.rs
+ M consensus/core/src/api/mod.rs
+ M consensus/core/src/blockstatus.rs
+ M consensus/core/src/config/genesis.rs
+ M consensus/core/src/config/mod.rs
+ M consensus/core/src/errors/block.rs
+ M consensus/core/src/errors/consensus.rs
+ M consensus/core/src/errors/pruning.rs
+ M consensus/core/src/hashing/sighash.rs
+ M consensus/core/src/hashing/tx.rs
+ M consensus/core/src/mass/mod.rs
+ M consensus/core/src/merkle.rs
+ M consensus/core/src/model/sync_wave.rs
+ M consensus/core/src/network.rs
+ M consensus/core/src/pruning.rs
+ M consensus/core/src/trusted.rs
+ M consensus/core/src/tx.rs
+ M consensus/pow/src/lib.rs
+ M consensus/pow/src/matrix.rs
+ M consensus/pow/src/wasm.rs
+ M consensus/src/consensus/factory.rs
+ M consensus/src/consensus/mod.rs
+ M consensus/src/consensus/services.rs
+ M consensus/src/consensus/storage.rs
+ M consensus/src/consensus/test_consensus.rs
+ M consensus/src/lib.rs
+ M consensus/src/model/mod.rs
+ M consensus/src/model/stores/account_roots.rs
+ M consensus/src/model/stores/account_states.rs
+ M consensus/src/model/stores/account_store.rs
+ D consensus/src/model/stores/block_window_cache.rs
+ M consensus/src/model/stores/crest_model.rs
+ M consensus/src/model/stores/crest_operations.rs
+ M consensus/src/model/stores/did_states.rs
+ M consensus/src/model/stores/did_store.rs
+ M consensus/src/model/stores/gc.rs
+ M consensus/src/model/stores/headers.rs
+ M consensus/src/model/stores/headers_selected_tip.rs
+ M consensus/src/model/stores/mod.rs
+ M consensus/src/model/stores/proof_roots.rs
+ M consensus/src/model/stores/pruning_meta.rs
+ D consensus/src/model/stores/sahyadri_consensus.rs
+ M consensus/src/model/stores/smt_nodes.rs
+ M consensus/src/model/stores/virtual_state.rs
+ M consensus/src/model/sync_wave.rs
+ M consensus/src/pipeline/body_processor/body_validation_in_context.rs
+ M consensus/src/pipeline/body_processor/body_validation_in_isolation.rs
+ M consensus/src/pipeline/body_processor/processor.rs
+ M consensus/src/pipeline/header_processor/post_pow_validation.rs
+ M consensus/src/pipeline/header_processor/pre_pow_validation.rs
+ M consensus/src/pipeline/header_processor/processor.rs
+ M consensus/src/pipeline/pruning_processor/processor.rs
+ M consensus/src/pipeline/virtual_processor/account_changes.rs
+ M consensus/src/pipeline/virtual_processor/block_validation.rs
+ M consensus/src/pipeline/virtual_processor/chain_inquirer.rs
+ M consensus/src/pipeline/virtual_processor/chain_proof.rs
+ M consensus/src/pipeline/virtual_processor/did_changes.rs
+ M consensus/src/pipeline/virtual_processor/flash_tx.rs
+ M consensus/src/pipeline/virtual_processor/mod.rs
+ M consensus/src/pipeline/virtual_processor/processor.rs
+ M consensus/src/pipeline/virtual_processor/test_block_builder.rs
+ M consensus/src/pipeline/virtual_processor/tests.rs
+ M consensus/src/processes/block_depth.rs
+ M consensus/src/processes/coinbase.rs
+ D consensus/src/processes/difficulty.rs
+ M consensus/src/processes/mod.rs
+ D consensus/src/processes/past_median_time.rs
+ M consensus/src/processes/pruning.rs
+ M consensus/src/processes/pruning_proof/apply.rs
+ M consensus/src/processes/pruning_proof/build.rs
+ M consensus/src/processes/pruning_proof/mod.rs
+ M consensus/src/processes/pruning_proof/validate.rs
+ M consensus/src/processes/reachability/tests/mod.rs
+ M consensus/src/processes/relations.rs
+ D consensus/src/processes/sahyadri_consensus/mergeset.rs
+ D consensus/src/processes/sahyadri_consensus/mod.rs
+ D consensus/src/processes/sahyadri_consensus/ordering.rs
+ D consensus/src/processes/sahyadri_consensus/protocol.rs
+ M consensus/src/processes/sync/mod.rs
+ M consensus/src/processes/transaction_validator/mod.rs
+ M consensus/src/processes/transaction_validator/tx_validation_in_account_context.rs
+ M consensus/src/processes/transaction_validator/tx_validation_in_isolation.rs
+ M consensus/src/processes/traversal_manager.rs
+ D consensus/src/processes/window.rs
+ M consensus/src/test_helpers.rs
+ M consensus/tests/async_proof_test.rs
+ M consensus/wasm/src/transaction.rs
+ M crates/sahyadri-fri-binius/src/fold_air.rs
+ M crates/sahyadri-fri-binius/src/fri.rs
+ M crates/sahyadri-fri-binius/src/fri_verifier_air.rs
+ M crates/sahyadri-fri-binius/src/fri_verifier_air_v2.rs
+ M crates/sahyadri-fri-binius/src/grinding_air.rs
+ M crates/sahyadri-fri-binius/src/lib.rs
+ M crates/sahyadri-fri-binius/src/merkle.rs
+ M crates/sahyadri-fri-binius/src/merkle_path_air.rs
+ M crates/sahyadri-fri-binius/src/merkle_path_bus_air.rs
+ M crates/sahyadri-fri-binius/src/merkle_path_bus_air_2f.rs
+ M crates/sahyadri-fri-binius/src/pcs.rs
+ M crates/sahyadri-fri-binius/src/poseidon2b_compression.rs
+ M crates/sahyadri-fri-binius/src/poseidon2b_hasher.rs
+ M crates/sahyadri-fri-binius/src/poseidon2b_mmcs.rs
+ M crates/sahyadri-fri-binius/src/poseidon2b_mmcs_trait.rs
+ M crates/sahyadri-fri-binius/src/serialize.rs
+ M crates/sahyadri-ivc-core/src/lib.rs
+ M crates/sahyadri-ivc-prover/src/lib.rs
+ M crypto/addresses/src/lib.rs
+ M crypto/dilithium-rs-vendor/benches/dilithium_bench.rs
+ M crypto/dilithium-rs-vendor/examples/keygen.rs
+ M crypto/dilithium-rs-vendor/src/lib.rs
+ M crypto/dilithium-rs-vendor/src/ntt.rs
+ M crypto/dilithium-rs-vendor/src/ntt_avx2.rs
+ M crypto/dilithium-rs-vendor/src/ntt_neon.rs
+ M crypto/dilithium-rs-vendor/src/packing.rs
+ M crypto/dilithium-rs-vendor/src/params.rs
+ M crypto/dilithium-rs-vendor/src/poly.rs
+ M crypto/dilithium-rs-vendor/src/polyvec.rs
+ M crypto/dilithium-rs-vendor/src/rounding.rs
+ M crypto/dilithium-rs-vendor/src/safe_api.rs
+ M crypto/dilithium-rs-vendor/src/sign.rs
+ M crypto/dilithium-rs-vendor/src/symmetric.rs
+ M crypto/dilithium-rs-vendor/tests/coverage.rs
+ M crypto/dilithium-rs-vendor/tests/kat_vectors.rs
+ M crypto/dilithium-rs-vendor/tests/multi_vector_kat.rs
+ M crypto/dilithium-rs-vendor/tests/round_trip.rs
+ M crypto/dilithium/examples/bench_multithread.rs
+ M crypto/dilithium/examples/bench_verify.rs
+ M crypto/hashes/src/hashers.rs
+ M crypto/hashes/src/pow_hashers.rs
+ M crypto/plonky3/examples/extract_p2.rs
+ M crypto/plonky3/src/aggregate.rs
+ M crypto/plonky3/src/aggregate_a2.rs
+ M crypto/plonky3/src/aggregate_cross.rs
+ M crypto/plonky3/src/dilithium_stark/composed_stark.rs
+ M crypto/plonky3/src/dilithium_stark/matrix_vec_stark.rs
+ M crypto/plonky3/src/hybrid_bridge.rs
+ M crypto/plonky3/src/lib.rs
+ M crypto/plonky3/src/prover.rs
+ M crypto/plonky3/src/sahyadrix_pow/binary_aggregation_air.rs
+ M crypto/plonky3/src/sahyadrix_pow/binary_field_config.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_block.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_chain.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_chain_batch.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_chain_batched.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_chain_recursion.rs
+ M crypto/plonky3/src/sahyadrix_pow/blake3_prover.rs
+ M crypto/plonky3/src/sahyadrix_pow/mod.rs
+ M crypto/plonky3/src/smt_stark/air.rs
+ M crypto/plonky3/src/smt_stark/batch.rs
+ M crypto/plonky3/src/smt_stark/chain_blob.rs
+ M crypto/plonky3/src/smt_stark/mod.rs
+ M crypto/plonky3/src/smt_stark/poseidon2_batch.rs
+ M crypto/plonky3/src/smt_stark/poseidon2_bound.rs
+ M crypto/plonky3/src/smt_stark/prove.rs
+ M crypto/plonky3/src/smt_stark/sponge_bound.rs
+ M crypto/plonky3/src/smt_stark/trace.rs
+ M crypto/plonky3/tests/aggregate_batch_scaling.rs
+ M crypto/plonky3/tests/aggregate_test.rs
+ M crypto/plonky3/tests/blake3_binary_standalone_test.rs
+ M crypto/plonky3/tests/blake3_recursion_tree_test.rs
+ M crypto/plonky3/tests/blake3_recursive_test.rs
+ M crypto/plonky3/tests/blake3_transcript_test.rs
+ M crypto/plonky3/tests/blake3_tree_parallel.rs
+ M crypto/plonky3/tests/chain_continuous_test.rs
+ M crypto/plonky3/tests/chain_v2_test.rs
+ M crypto/plonky3/tests/cross_aggregate_test.rs
+ M crypto/plonky3/tests/dilithium_smt_cross_test.rs
+ M crypto/plonky3/tests/hybrid_pipeline_test.rs
+ M crypto/plonky3/tests/parallel_tree_sweep.rs
+ M crypto/plonky3/tests/poseidon2_batch_test.rs
+ M crypto/plonky3/tests/poseidon2_bound_test.rs
+ M crypto/plonky3/tests/poseidon2_recursive_test.rs
+ M crypto/plonky3/tests/serialization_gate.rs
+ M crypto/plonky3/tests/smt_batch_test.rs
+ M crypto/plonky3/tests/smt_recursive_aggregation_test.rs
+ M crypto/plonky3/tests/smt_scale_test.rs
+ M crypto/plonky3/tests/smt_sponge_binding_test.rs
+ M crypto/plonky3/tests/smt_stark_bench.rs
+ M crypto/plonky3/tests/smt_stark_test.rs
+ M crypto/plonky3/tests/sponge_bound_test.rs
+ M crypto/plonky3/tests/sponge_debug.rs
+ M crypto/plonky3/tests/three_way_cross_test.rs
+ M crypto/smt/benches/sync_wave_bench.rs
+ M crypto/smt/src/lib.rs
+ M crypto/txscript/src/lib.rs
+ M crypto/txscript/src/opcodes/mod.rs
+ M crypto/txscript/src/script_class.rs
+ M crypto/txscript/src/standard.rs
+ M crypto/txscript/src/wasm/builder.rs
+ M database/src/registry.rs
+ M garud/benches/bench.rs
+ M garud/src/main.rs
+ M indexes/core/src/indexed_registry.rs
+ M mining/benches/bench.rs
+ M mining/errors/src/mempool.rs
+ M mining/src/block_template/builder.rs
+ M mining/src/block_template/selector.rs
+ M mining/src/manager_tests.rs
+ M mining/src/mempool/check_transaction_standard.rs
+ M mining/src/mempool/model/account_set.rs
+ M mining/src/mempool/model/frontier/feerate_key.rs
+ M mining/src/mempool/model/map.rs
+ M mining/src/mempool/model/mod.rs
+ M mining/src/mempool/model/orphan_pool.rs
+ M mining/src/mempool/model/transactions_pool.rs
+ M mining/src/mempool/model/tx.rs
+ M mining/src/mempool/populate_entries_and_try_validate.rs
+ M mining/src/mempool/validate_and_insert_transaction.rs
+ M mining/src/testutils/consensus_mock.rs
+ M notify/src/notification.rs
+ M notify/src/notifier.rs
+ M notify/src/subscription/compounded.rs
+ M notify/src/subscription/single.rs
+ M protocol/flows/src/flow_context.rs
+ M protocol/flows/src/flowcontext/orphans.rs
+ M protocol/flows/src/ibd/flow.rs
+ M protocol/flows/src/ibd/streams.rs
+ M protocol/flows/src/v7/request_pruning_point_registry_unit_set.rs
+ M protocol/flows/src/v8/block_root_proof.rs
+ M protocol/flows/src/v8/mod.rs
+ M protocol/p2p/proto/p2p.proto
+ M protocol/p2p/src/convert/messages.rs
+ M protocol/p2p/src/convert/mod.rs
+ M protocol/p2p/src/convert/model/trusted.rs
+ M protocol/p2p/src/convert/sahyadri_consensus.rs
+ M protocol/p2p/src/convert/trusted.rs
+ M protocol/p2p/src/convert/tx.rs
+ M protocol/p2p/src/core/payload_type.rs
+ M protocol/p2p/src/lib.rs
+ M rpc/core/src/api/rpc.rs
+ M rpc/core/src/convert/mod.rs
+ M rpc/core/src/convert/notification.rs
+ M rpc/core/src/convert/registry_unit.rs
+ M rpc/core/src/convert/scope.rs
+ M rpc/core/src/convert/verbosity.rs
+ M rpc/core/src/error.rs
+ M rpc/core/src/model/message.rs
+ M rpc/core/src/model/optional/tx.rs
+ M rpc/core/src/model/proof.rs
+ M rpc/core/src/model/sync_wave.rs
+ M rpc/core/src/model/tx.rs
+ M rpc/core/src/model/verbosity.rs
+ M rpc/grpc/client/src/lib.rs
+ M rpc/grpc/core/proto/rpc.proto
+ M rpc/grpc/core/src/convert/message.rs
+ M rpc/grpc/core/src/convert/notification.rs
+ M rpc/grpc/core/src/ext/sahyadrid.rs
+ M rpc/grpc/examples/simple_client/src/main.rs
+ M rpc/grpc/server/src/connection_handler.rs
+ M rpc/grpc/server/src/request_handler/factory.rs
+ M rpc/grpc/server/src/tests/rpc_core_mock.rs
+ M rpc/service/Cargo.toml
+ M rpc/service/src/converter/consensus.rs
+ M rpc/service/src/converter/index.rs
+ M rpc/service/src/service.rs
+ M rpc/wrpc/client/src/client.rs
+ M rpc/wrpc/examples/simple_client/src/main.rs
+ M rpc/wrpc/wasm/src/client.rs
+ M sahyadri-miner/src/pow.rs
+ M sahyadri-miner/src/pow/heavy_hash.rs
+ M sahyadrid/src/args.rs
+ M sahyadrid/src/daemon.rs
+ M sahyadrid/src/sync_wave_bootstrap.rs
+ M testing/integration/src/common/utils.rs
+ M testing/integration/src/consensus_integration_tests.rs
+ M testing/integration/src/daemon_integration_tests.rs
+ M testing/integration/src/mempool_benchmarks.rs
+ M testing/integration/src/rpc_tests.rs
+ M testing/integration/src/sync_wave_tests.rs
+ M testing/integration/src/tasks/subscription/submitter.rs
+ M vendor/plonky3-recursion-sahyadri/circuit-prover/src/air/mod.rs
+ M vendor/plonky3-recursion-sahyadri/circuit-prover/src/air/poseidon2b_byte_hash_air.rs
+ M vendor/plonky3-recursion-sahyadri/circuit/src/ops/byte_hash.rs
+ M vendor/plonky3-recursion-sahyadri/circuit/src/ops/mod.rs
+ M vendor/plonky3-recursion-sahyadri/circuit/src/ops/poseidon2b_byte_hash.rs
+ M vendor/plonky3-recursion-sahyadri/circuit/src/ops/poseidon2b_compress.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/src/air.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/src/lib.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/src/params.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/src/permutation.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/src/sponge.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/src/trace.rs
+ M vendor/plonky3-recursion-sahyadri/p3-poseidon2b/tests/air_test.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/examples/blake3_binary_whir.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/air/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/air/multi_field_compose.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/air/sahyadrix_pow.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/builtin_config/registry.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/builtin_config/whir.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/builtin_config/whir/recursion.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/benchmarks.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/binary_aggregation_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/binary_verifier_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/binary_verifier_air_v2.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/bit_decomp_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/blake3_bridge.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/blake3_multi_stark.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/blake3_transcript_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/combined_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/compressed_sumcheck_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/channel.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/hardware.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/mle/eq.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/mle/evaluate.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/mle/fold.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/native/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/native/permutation.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/packed/arith.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/packed/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/packed/pow7.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/packed/simd_square_avx2.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/sumcheck/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/bit.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/block128.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/block16.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/block256.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/block32.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/block64.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/block8.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/tower/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/core/transcript.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/e3_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/extraction_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/fri_verifier_air_v2.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/full_verifier_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/layers.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/mod.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/pcs_open_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/poseidon2b_bus_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/recursive_aggregator.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/recursive_verifier_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/sequence.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/shift.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/sponge_permute_bus_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/sumcheck_verifier_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/unified_mle.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/unified_sumcheck.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/src/frost_gkr/verifier_air.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/blake3_bridge_test.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/blake3_goldilocks_bridge.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/day4_probe.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/day4_single_air_proof.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/day4_three_air_proofs.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/day5_multi_air_whir.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/day6_chain_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/fri_verifier_from_real_proof.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/fri_verifier_multi_stark.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/fri_verifier_v2_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/pathA_real_proof_integration.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/pathA_three_air_assembly.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/pathc_probe.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3d2d_combined.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3d2d_depth16.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3d2d_depth8.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3e_multi_stark_proof.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3e_simple.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3e_trace_builder.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3e_verify.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase3f_real_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase_c1_5_combined.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase_t1_1_aggregation.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/phase_t1_2a_tree_loop.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/s1_pathb_recursive_compose.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/s2_eight_leaf_tree.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/s3_cached_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/s3b_batched_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_2b_complete.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_2b_poseidon2b.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_2b_v2_real_proof.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_3_real_4444_e2e.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_3_real_leaves_scale.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_3_scale_loop.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4b2c_blake3_transcript_prove.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4b2c_bus_integration.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_iso_p2b.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s2_poseidon2b_binarypcs.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s4_sub3_merkle_wire.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s5_combined.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s7_tree_agg.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s7_v2_real.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s8_bridge_gate.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s8_bridge_v2.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s8_bridge_v2sc.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_4c_s8_merkle_path_2f.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_5a_sc_fri_coexist.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_5bc_three_air_coexist.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_5d_proof_extraction.rs
+ M vendor/plonky3-recursion-sahyadri/recursion/tests/t1_5d_step34_public_binding.rs
+ M wallet/core/Cargo.toml
+ M wallet/core/src/account/kind.rs
+ M wallet/core/src/account/mod.rs
+ M wallet/core/src/account/pskb.rs
+ M wallet/core/src/account/variants/mod.rs
+ M wallet/core/src/api/message.rs
+ M wallet/core/src/api/traits.rs
+ M wallet/core/src/api/transport.rs
+ M wallet/core/src/deterministic.rs
+ M wallet/core/src/events.rs
+ M wallet/core/src/factory.rs
+ M wallet/core/src/imports.rs
+ M wallet/core/src/lib.rs
+ M wallet/core/src/prelude.rs
+ M wallet/core/src/registry_unit/context.rs
+ M wallet/core/src/registry_unit/mod.rs
+ M wallet/core/src/registry_unit/outgoing.rs
+ M wallet/core/src/registry_unit/processor.rs
+ M wallet/core/src/registry_unit/reference.rs
+ M wallet/core/src/registry_unit/scan.rs
+ M wallet/core/src/registry_unit/sync.rs
+ M wallet/core/src/registry_unit/test.rs
+ M wallet/core/src/storage/keydata/data.rs
+ M wallet/core/src/storage/transaction/data.rs
+ M wallet/core/src/storage/transaction/record.rs
+ M wallet/core/src/tests/rpc_core_mock.rs
+ M wallet/core/src/tx/generator/generator.rs
+ M wallet/core/src/tx/generator/pending.rs
+ M wallet/core/src/tx/generator/settings.rs
+ M wallet/core/src/tx/generator/test.rs
+ M wallet/core/src/tx/mass.rs
+ M wallet/core/src/wallet/api.rs
+ M wallet/core/src/wallet/args.rs
+ M wallet/core/src/wallet/mod.rs
+ M wallet/core/src/wasm/api/message.rs
+ M wallet/core/src/wasm/balance.rs
+ M wallet/core/src/wasm/registry_unit/context.rs
+ M wallet/core/src/wasm/registry_unit/processor.rs
+ M wallet/core/src/wasm/tx/generator/generator.rs
+ M wallet/core/src/wasm/tx/mass.rs
+ M wallet/keys/src/xprv.rs
+ M wallet/pskt/src/bundle.rs
+ M wallet/pskt/src/convert.rs
+ M wallet/pskt/src/input.rs
+ M wasm/src/verify.rs
+?? .backup-flash-stark-wallet-send-balance-20261202-114922/
+?? .backup-saqas-wasm-send-balance-v2-20261202-120552/
+?? consensus/src/consensus/test_consensus.rs.pre_ashwa_integration_20261204_171411.bak
+?? consensus/src/model/ashwa_consensus.rs
+?? consensus/src/model/ashwa_metrics.rs
+?? consensus/src/model/ashwa_state_context.rs
+?? consensus/src/model/stores/ashwa_consensus.rs
+?? consensus/src/model/stores/ashwa_metrics.rs
+?? consensus/src/model/stores/ashwa_ordered_mergeset.rs
+?? consensus/src/model/stores/ashwa_relations.rs
+?? consensus/src/model/stores/ashwa_state_context.rs
+?? consensus/src/model/stores/sync_wave_checkpoint.rs
+?? consensus/src/processes/ashwa/
+?? consensus/src/processes/dagknight/
+?? consensus/src/processes/pow_work.rs
+?? consensus/src/processes/sortable_block.rs
+?? crypto/plonky3/examples/saqas_air_degree_probe.rs
+?? crypto/plonky3/src/chain_recursion.rs
+?? crypto/plonky3/src/signatureless_auth.rs
+?? patch_saqas_auth.py
+?? patch_saqas_auth_v2.py
+?? target_bisect/
+?? testing/integration/src/consensus_integration_tests.rs.bak.stage2_alignment.20261204_215908
+?? testing/integration/src/consensus_integration_tests.rs.bak.stage2_diag.20261204_215156
+?? testing/integration/src/consensus_integration_tests.rs.bak.stage4_warning_fix.20261204_220930
+?? testing/integration/src/consensus_integration_tests.rs.pre_ashwa_integration_20261204_171411.bak
+?? testing/integration/src/consensus_integration_tests.rs.pre_fast_difficulty_20261204_214032.bak
+?? testing/integration/src/consensus_integration_tests.rs.pre_fixture_panic_cleanup_20261204_204916.bak
+?? testing/integration/src/consensus_integration_tests.rs.pre_state_valid_blocks_20261204_200832.bak
+?? wallet/core/src/account/variants/signatureless_stark.rs
+?? wallet/core/src/shamir_backup.rs
+?? {
+
+========== EXTENSION FIELD TYPE ALIASES ==========
+crypto/plonky3/src/config.rs-19-use p3_uni_stark::StarkConfig;
+crypto/plonky3/src/config.rs-20-
+crypto/plonky3/src/config.rs-21-// ── Field types ──────────────────────────────────────────────
+crypto/plonky3/src/config.rs-22-pub type F = Goldilocks;
+crypto/plonky3/src/config.rs:23:pub type EF = BinomialExtensionField<Goldilocks, 2>;
+crypto/plonky3/src/config.rs-24-
+crypto/plonky3/src/config.rs-25-// ── Perms (BOTH W8, matching builtin) ────────────────────────
+crypto/plonky3/src/config.rs-26-pub type Perm = Poseidon2Goldilocks<8>;
+crypto/plonky3/src/config.rs-27-pub type MmcsPerm = Poseidon2Goldilocks<8>;
+--
+crypto/plonky3/src/config.rs-36-pub type Packing = <F as Field>::Packing;
+crypto/plonky3/src/config.rs-37-
+crypto/plonky3/src/config.rs-38-// ── MMCS ─────────────────────────────────────────────────────
+crypto/plonky3/src/config.rs-39-pub type ValMmcs = MerkleTreeMmcs<Packing, Packing, MyHash, MyCompress, 2, 4>;
+crypto/plonky3/src/config.rs:40:pub type ChallengeMmcs = ExtensionMmcs<F, EF, ValMmcs>;
+crypto/plonky3/src/config.rs-41-
+crypto/plonky3/src/config.rs-42-// ── DFT ──────────────────────────────────────────────────────
+crypto/plonky3/src/config.rs-43-pub type Dft = Radix2DitParallel<F>;
+crypto/plonky3/src/config.rs-44-
+crypto/plonky3/src/config.rs-45-// ── Challenger ───────────────────────────────────────────────
+crypto/plonky3/src/config.rs:46:pub type Challenger = DuplexChallenger<F, Perm, 8, 4>;
+crypto/plonky3/src/config.rs-47-
+crypto/plonky3/src/config.rs-48-// ── PCS ──────────────────────────────────────────────────────
+crypto/plonky3/src/config.rs-49-pub type Pcs = TwoAdicFriPcs<F, Dft, ValMmcs, ChallengeMmcs>;
+crypto/plonky3/src/config.rs-50-
+--
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-32-}
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-33-
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-34-impl MultiStarkConfig for Blake3BinaryConfig {
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-35-    type Val = BinaryField128;
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs:36:    type Challenge = BinaryField128;
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs:37:    type Challenger = BinaryChallenger128;
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-38-    type Pcs = BinaryPcs<BinaryField128, BinaryField128, M, M>;
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-39-
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-40-    fn pcs(&self) -> &Self::Pcs {
+crypto/plonky3/src/sahyadrix_pow/blake3_binary_prover.rs-41-        &self.pcs
+
+========== HIDING PCS / MASK BUDGET / RANDOM CODEWORDS ==========
+crypto/plonky3/src/chain_recursion.rs-210-        0,  // commit_pow_bits
+crypto/plonky3/src/chain_recursion.rs-211-        20, // query_pow_bits
+crypto/plonky3/src/chain_recursion.rs-212-        0,  // input_cap_height
+crypto/plonky3/src/chain_recursion.rs-213-        0,  // commit_cap_height
+crypto/plonky3/src/chain_recursion.rs:214:        0,  // num_random_codewords
+crypto/plonky3/src/chain_recursion.rs-215-        0,  // salt_elements
+crypto/plonky3/src/chain_recursion.rs-216-    );
+crypto/plonky3/src/chain_recursion.rs-217-    goldilocks_d2_poseidon2_binary(&descriptor, &limits).map_err(|e| format!("chain recursion config: {e:?}"))
+crypto/plonky3/src/chain_recursion.rs-218-}
+--
+crypto/plonky3/src/aggregate_cross.rs-30-        0,  // commit_pow_bits
+crypto/plonky3/src/aggregate_cross.rs-31-        20, // query_pow_bits
+crypto/plonky3/src/aggregate_cross.rs-32-        0,  // input_cap_height
+crypto/plonky3/src/aggregate_cross.rs-33-        0,  // commit_cap_height
+crypto/plonky3/src/aggregate_cross.rs:34:        0,  // num_random_codewords
+crypto/plonky3/src/aggregate_cross.rs-35-        0,  // salt_elements
+crypto/plonky3/src/aggregate_cross.rs-36-    );
+crypto/plonky3/src/aggregate_cross.rs-37-    goldilocks_d2_poseidon2_binary(&descriptor, &limits).map_err(|e| AggregateError::Config(format!("{e:?}")))
+crypto/plonky3/src/aggregate_cross.rs-38-}
+--
+crypto/plonky3/src/aggregate.rs-85-        0,  // commit_pow_bits
+crypto/plonky3/src/aggregate.rs-86-        20, // query_pow_bits
+crypto/plonky3/src/aggregate.rs-87-        0,  // input_cap_height
+crypto/plonky3/src/aggregate.rs-88-        0,  // commit_cap_height
+crypto/plonky3/src/aggregate.rs:89:        0,  // num_random_codewords
+crypto/plonky3/src/aggregate.rs-90-        0,  // salt_elements
+crypto/plonky3/src/aggregate.rs-91-    )
+crypto/plonky3/src/aggregate.rs-92-}
+crypto/plonky3/src/aggregate.rs-93-
+--
+crypto/plonky3/src/signatureless_auth.rs-37-// ------------------------------------------------------------------
+crypto/plonky3/src/signatureless_auth.rs-38-
+crypto/plonky3/src/signatureless_auth.rs-39-type SignaturelessAuthPacking = <F as p3_field::Field>::Packing;
+crypto/plonky3/src/signatureless_auth.rs-40-
+crypto/plonky3/src/signatureless_auth.rs:41:type SignaturelessAuthValMmcs = p3_merkle_tree::MerkleTreeHidingMmcs<
+crypto/plonky3/src/signatureless_auth.rs-42-    SignaturelessAuthPacking,
+crypto/plonky3/src/signatureless_auth.rs-43-    SignaturelessAuthPacking,
+crypto/plonky3/src/signatureless_auth.rs-44-    MyHash,
+crypto/plonky3/src/signatureless_auth.rs-45-    MyCompress,
+--
+crypto/plonky3/src/signatureless_auth.rs-50->;
+crypto/plonky3/src/signatureless_auth.rs-51-
+crypto/plonky3/src/signatureless_auth.rs-52-type SignaturelessAuthChallengeMmcs = p3_commit::ExtensionMmcs<F, EF, SignaturelessAuthValMmcs>;
+crypto/plonky3/src/signatureless_auth.rs-53-
+crypto/plonky3/src/signatureless_auth.rs:54:type SignaturelessAuthPcs = p3_fri::HidingFriPcs<F, Dft, SignaturelessAuthValMmcs, SignaturelessAuthChallengeMmcs, rand::rngs::StdRng>;
+crypto/plonky3/src/signatureless_auth.rs-55-
+crypto/plonky3/src/signatureless_auth.rs-56-type SignaturelessAuthStarkConfig = p3_uni_stark::StarkConfig<SignaturelessAuthPcs, EF, Challenger>;
+crypto/plonky3/src/signatureless_auth.rs-57-
+crypto/plonky3/src/signatureless_auth.rs-58-/// Obtain fresh cryptographic randomness from the operating system.
+
+========== ACTIVE SAQAS FRI SETTINGS ==========
+crypto/plonky3/src/signatureless_auth.rs-815-    // Conservative hiding budget:
+crypto/plonky3/src/signatureless_auth.rs-816-    // 2 * (60 queries + 2 extension dimensions * 2 trace openings)
+crypto/plonky3/src/signatureless_auth.rs-817-    // = 128, exactly matching AUTH_TRACE_HEIGHT.
+crypto/plonky3/src/signatureless_auth.rs-818-    let fri_params = p3_fri::FriParameters {
+crypto/plonky3/src/signatureless_auth.rs:819:        log_blowup: 4,
+crypto/plonky3/src/signatureless_auth.rs:820:        log_final_poly_len: 0,
+crypto/plonky3/src/signatureless_auth.rs:821:        max_log_arity: 1,
+crypto/plonky3/src/signatureless_auth.rs:822:        num_queries: 60,
+crypto/plonky3/src/signatureless_auth.rs:823:        commit_proof_of_work_bits: 0,
+crypto/plonky3/src/signatureless_auth.rs:824:        query_proof_of_work_bits: 20,
+crypto/plonky3/src/signatureless_auth.rs:825:        batch_proof_of_work_bits: 0,
+crypto/plonky3/src/signatureless_auth.rs-826-        mmcs: fri_challenge_mmcs,
+crypto/plonky3/src/signatureless_auth.rs-827-    };
+crypto/plonky3/src/signatureless_auth.rs-828-
+crypto/plonky3/src/signatureless_auth.rs-829-    let pcs = SignaturelessAuthPcs::new(Dft::default(), input_mmcs, fri_params, 2, fresh_signatureless_auth_rng());
+--
+crypto/plonky3/src/config.rs-73-    let challenge_mmcs = ChallengeMmcs::new(val_mmcs.clone());
+crypto/plonky3/src/config.rs-74-    let dft = Dft::default();
+crypto/plonky3/src/config.rs-75-
+crypto/plonky3/src/config.rs-76-    let fri_params = p3_fri::FriParameters {
+crypto/plonky3/src/config.rs:77:        log_blowup: LOG_BLOWUP,
+crypto/plonky3/src/config.rs:78:        log_final_poly_len: 0,
+crypto/plonky3/src/config.rs:79:        max_log_arity: 1,
+crypto/plonky3/src/config.rs:80:        num_queries: NUM_QUERIES,
+crypto/plonky3/src/config.rs:81:        commit_proof_of_work_bits: 0,
+crypto/plonky3/src/config.rs:82:        query_proof_of_work_bits: PROOF_OF_WORK_BITS,
+crypto/plonky3/src/config.rs:83:        batch_proof_of_work_bits: 0,
+crypto/plonky3/src/config.rs-84-        mmcs: challenge_mmcs,
+crypto/plonky3/src/config.rs-85-    };
+crypto/plonky3/src/config.rs-86-
+crypto/plonky3/src/config.rs-87-    let pcs = Pcs::new(dft, val_mmcs, fri_params);
+
+========== SAQAS AIR / TRACE CONSTANTS ==========
+147-
+148-pub const DOMAIN_AUTH_PADDING: u64 = AUTH_STAGE_BASE + 8;
+149-
+150:pub const NUM_AUTH_PUBLIC_VALUES: usize = 16;
+151:const AUTH_TRACE_HEIGHT: usize = 128;
+152-
+153-// SAQAS AIR secret-range witness layout.
+154-// Seven secret words maximum per Poseidon2 input row.
+155:const AUTH_SECRET_WORDS_PER_ROW: usize = 7;
+156:const AUTH_SECRET_BITS_PER_WORD: usize = 32;
+157:const AUTH_SECRET_RANGE_BITS_COLUMNS: usize = AUTH_SECRET_WORDS_PER_ROW * AUTH_SECRET_BITS_PER_WORD;
+158-
+159-/// Convert a 32-byte array into 4 canonical Goldilocks field elements.
+160-pub fn bytes32_to_fields(bytes: &[u8; 32]) -> [F; 4] {
+--
+338-
+339-    assert_eq!(rows.len(), 8, "authentication trace must contain exactly eight active stages");
+340-
+341:    while rows.len() < AUTH_TRACE_HEIGHT {
+342-        let mut row = [F::ZERO; WIDTH];
+343-
+344-        row[0] = F::from_u64(DOMAIN_AUTH_PADDING);
+--
+440-
+441-impl BaseAir<F> for SignaturelessAuthAir {
+442-    fn width(&self) -> usize {
+443:        <Poseidon2W8Air as BaseAir<F>>::width(&self.inner) + AUTH_SECRET_RANGE_BITS_COLUMNS
+444-    }
+445-
+446-    fn num_public_values(&self) -> usize {
+447:        NUM_AUTH_PUBLIC_VALUES
+448-    }
+449-}
+450-
+--
+499-        let local = main.current_slice();
+500-        let next = main.next_slice();
+501-
+502:        let mut pv: Vec<AB::Expr> = Vec::with_capacity(NUM_AUTH_PUBLIC_VALUES);
+503-
+504:        for i in 0..NUM_AUTH_PUBLIC_VALUES {
+505-            pv.push(builder.public_values()[i].into());
+506-        }
+507-
+--
+531-                let selector = ($selector).clone();
+532-                let mut reconstructed = AB::Expr::from_u64(0);
+533-
+534:                for bit_index in 0..AUTH_SECRET_BITS_PER_WORD {
+535:                    let witness_index = secret_bits_start + (($slot) * AUTH_SECRET_BITS_PER_WORD) + bit_index;
+536-
+537-                    let bit: AB::Expr = local[witness_index].clone().into();
+538-
+--
+562-        }
+563-
+564-        // Unused witness slots in blocks 1..3 must be zero.
+565:        for slot in 3..AUTH_SECRET_WORDS_PER_ROW {
+566:            for bit_index in 0..AUTH_SECRET_BITS_PER_WORD {
+567:                let index = secret_bits_start + slot * AUTH_SECRET_BITS_PER_WORD + bit_index;
+568-
+569-                builder.when(secret_stage_1.clone()).assert_zero(local[index].clone());
+570-
+--
+579-        for target_stage in 4..=8 {
+580-            let selector = auth_stage_selector::<AB>(stage.clone(), target_stage);
+581-
+582:            for slot in 0..AUTH_SECRET_WORDS_PER_ROW {
+583:                for bit_index in 0..AUTH_SECRET_BITS_PER_WORD {
+584:                    let index = secret_bits_start + slot * AUTH_SECRET_BITS_PER_WORD + bit_index;
+585-
+586-                    builder.when(selector.clone()).assert_zero(local[index].clone());
+587-                }
+--
+780-    let tx_f = bytes32_to_u32_fields(tx_hash);
+781-    let tag_f = bytes32_to_canonical_fields(auth_tag)?;
+782-
+783:    let mut pv = Vec::with_capacity(NUM_AUTH_PUBLIC_VALUES);
+784-
+785-    pv.extend_from_slice(&addr_f);
+786-    pv.extend_from_slice(&tx_f);
+787-    pv.extend_from_slice(&tag_f);
+788-
+789:    debug_assert_eq!(pv.len(), NUM_AUTH_PUBLIC_VALUES);
+790-
+791-    Ok(pv)
+792-}
+--
+814-
+815-    // Conservative hiding budget:
+816-    // 2 * (60 queries + 2 extension dimensions * 2 trace openings)
+817:    // = 128, exactly matching AUTH_TRACE_HEIGHT.
+818-    let fri_params = p3_fri::FriParameters {
+819-        log_blowup: 4,
+820-        log_final_poly_len: 0,
+--
+843-///
+844-/// All remaining rows receive zero witness columns.
+845-fn append_secret_range_witnesses(base_trace: RowMajorMatrix<F>, sk: &[u8; 64]) -> Result<RowMajorMatrix<F>, String> {
+846:    if base_trace.height() != AUTH_TRACE_HEIGHT {
+847-        return Err(format!("unexpected auth trace height: {}", base_trace.height()));
+848-    }
+849-
+850-    let base_width = base_trace.width();
+851:    let augmented_width = base_width + AUTH_SECRET_RANGE_BITS_COLUMNS;
+852-
+853-    let mut words = [0u32; 16];
+854-
+--
+865-
+866-        values.extend_from_slice(&*row);
+867-
+868:        for slot in 0..AUTH_SECRET_WORDS_PER_ROW {
+869-            let word = match row_index {
+870-                0 => words[slot],
+871-                1..=3 if slot < 3 => words[7 + (row_index - 1) * 3 + slot],
+872-                _ => 0,
+873-            };
+874-
+875:            for bit_index in 0..AUTH_SECRET_BITS_PER_WORD {
+876-                let bit = (word >> bit_index) & 1;
+877-                values.push(F::from_u64(bit as u64));
+878-            }
+--
+893-
+894-    let trace_inputs = build_authentication_trace_inputs(sk, tx_hash);
+895-
+896:    if trace_inputs.len() != AUTH_TRACE_HEIGHT {
+897-        return Err(format!("Invalid authentication trace height: {}", trace_inputs.len()));
+898-    }
+899-
+--
+1001-
+1002-        let rows = build_authentication_trace_inputs(&sk, &tx);
+1003-
+1004:        assert_eq!(rows.len(), AUTH_TRACE_HEIGHT);
+1005-
+1006:        for i in 0..AUTH_TRACE_HEIGHT {
+1007-            let expected_stage = AUTH_STAGE_BASE + (i.min(8) as u64);
+1008-            assert_eq!(rows[i][0], F::from_u64(expected_stage), "incorrect stage tag at row {i}");
+1009-        }
+--
+1110-
+1111-        let width = trace.width();
+1112-        let height = trace.height();
+1113:        let bits_start = width - AUTH_SECRET_RANGE_BITS_COLUMNS;
+1114-
+1115-        let mut values = Vec::with_capacity(width * height);
+1116-
+
+========== DEPENDENCY VERSIONS ==========
+crypto/plonky3/Cargo.toml-12-p3-air = "0.8.0"
+crypto/plonky3/Cargo.toml:13:p3-uni-stark = "0.8.0"
+crypto/plonky3/Cargo.toml-14-p3-baby-bear = "0.8.0"
+crypto/plonky3/Cargo.toml:15:p3-goldilocks = "0.8.0"
+crypto/plonky3/Cargo.toml:16:p3-field = "0.8.0"
+crypto/plonky3/Cargo.toml:17:p3-matrix = "0.8.0"
+crypto/plonky3/Cargo.toml:18:p3-fri = "0.8.0"
+crypto/plonky3/Cargo.toml-19-p3-keccak = "0.8.0"
+crypto/plonky3/Cargo.toml:20:p3-commit = "0.8.0"
+crypto/plonky3/Cargo.toml-21-p3-batch-stark = "0.8.0"
+
+========== NO FILES WERE MODIFIED ==========
+This script is read-only. No cargo command, formatter, staging, checkout, or cleanup was run.

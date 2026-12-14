@@ -1,0 +1,21 @@
+# Rust build artifacts
+/target/
+**/target/
+Cargo.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+*.pem
+
+# Generated reports (keep only source-pinned ones)
+# reports/*.json

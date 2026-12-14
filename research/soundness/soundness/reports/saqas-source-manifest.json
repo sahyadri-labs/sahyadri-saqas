@@ -1,0 +1,157 @@
+{
+  "schema": "sahyadri.saqas.source-manifest.v1",
+  "assessment": "PRELIMINARY_SOURCE_PINNED_REVIEW",
+  "generated_at_utc": "2026-12-11T15:19:49.275616+00:00",
+  "source_repository": {
+    "path": "/home/surajdatir/sahyadri-final/sahyadri",
+    "git_head": "e78e909e16a07cf9ef7bcdd26e67c7176aeae954",
+    "git_branch": "research/dagknight-v0",
+    "working_tree_dirty": true,
+    "git_status": [
+      "M consensus/src/consensus/mod.rs",
+      " M consensus/src/consensus/test_consensus.rs",
+      " M consensus/src/model/stores/proof_roots.rs",
+      " M consensus/src/model/sync_wave.rs",
+      " M consensus/src/pipeline/header_processor/processor.rs",
+      " M consensus/src/pipeline/pruning_processor/processor.rs",
+      " M consensus/src/pipeline/virtual_processor/chain_proof.rs",
+      " M consensus/src/pipeline/virtual_processor/processor.rs",
+      " M consensus/src/processes/ashwa/daa.rs",
+      " M consensus/src/processes/ashwa/mod.rs",
+      " M consensus/src/processes/ashwa/state_projection.rs",
+      " M consensus/src/processes/dagknight/k_coloring.rs",
+      " M consensus/src/processes/dagknight/order_dag.rs",
+      " M consensus/src/processes/dagknight/rank.rs",
+      " M consensus/src/processes/dagknight/tie_breaking.rs",
+      " M consensus/src/processes/dagknight/umc.rs",
+      " M crypto/plonky3/src/account_state_circuit.rs",
+      " M crypto/plonky3/src/bin/export_o1_v32_verifier_pin.rs",
+      " M crypto/plonky3/src/chain_recursion.rs",
+      " M crypto/plonky3/src/did_state_circuit.rs",
+      " M crypto/plonky3/src/lib.rs",
+      " M crypto/plonky3/src/o1_closure.rs",
+      " M crypto/plonky3/src/signatureless_auth.rs",
+      " M crypto/plonky3/src/smt_stark/prove.rs",
+      " M crypto/plonky3/src/smt_update_circuit.rs",
+      " M crypto/plonky3/tests/smt_stark_test.rs",
+      " M sahyadri.sh",
+      " M sahyadrid/src/sync_wave_bootstrap.rs",
+      " M testing/integration/src/consensus_integration_tests.rs",
+      " M vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover/keccak.rs",
+      " M vendor/plonky3-recursion-sahyadri/circuit/src/builder/circuit_builder.rs",
+      " M vendor/plonky3-recursion-sahyadri/circuit/src/ops/keccak_perm.rs",
+      "?? crypto/plonky3/src/chain_recursion.rs.backup_o1_verifier_mismatch_diagnostic_20261211",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_before_sha3_source_restore_20261211_173758",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_challenger_compat_20261211_195822",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_profile_id_assertion_20261211_203607",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_saqas_sha3_pcs_20261211_173013",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_auth_base_field_20261211_200027",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_auth_circuit_proof_20261211_195401",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_compile_fix_20261211_173611",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_extension_challenge_20261211_174833",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_extension_type_fix_20261211_174935",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_mask_height_statement_20261211_201157",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_merkle_challenger_20261211_174405",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_sample_test_20261211_175612",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_test_compile_fix_20261211_175444",
+      "?? sahyadri-genesis-o1.sh",
+      "?? sahyadri-o1.sh",
+      "?? vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover/keccak.rs.backup_goldilocks_d3_keccak_preprocessor_20261211_194014"
+    ]
+  },
+  "source_files": {
+    "crypto/plonky3/src/signatureless_auth.rs": {
+      "sha256": "238161f2d75c115c2a5191b5076af73759470a32bf3373b722904200a5bc3dc3",
+      "size_bytes": 80795
+    },
+    "crypto/plonky3/src/config.rs": {
+      "sha256": "91dfb36afecbc7b1dc408e51d47788fbf33eb4e05b2fc1b539c269ade3ff5b7d",
+      "size_bytes": 4995
+    },
+    "crypto/plonky3/src/smt_stark/poseidon2_batch.rs": {
+      "sha256": "0145e1da2d9b286e9795890027ff81118c7071033cda35e374ad18ee11f1ebe4",
+      "size_bytes": 3966
+    },
+    "Cargo.toml": {
+      "sha256": "99b0fb44de9ff9b1b9e96228f9ac2aaaa63d08c23250a0fe5228b15b846ae9a3",
+      "size_bytes": 15976
+    },
+    "Cargo.lock": {
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965",
+      "size_bytes": 196716
+    },
+    "crypto/plonky3/Cargo.toml": {
+      "sha256": "8759dbc8583a4a9eb8ba446ed01f596814223a0145b6a354925e5b5e5f60b507",
+      "size_bytes": 2500
+    }
+  },
+  "missing_source_files": [],
+  "implementation": {
+    "constants": {
+      "WIDTH": 8,
+      "NUM_AUTH_PUBLIC_VALUES": 16,
+      "AUTH_TRACE_HEIGHT": 256,
+      "AUTH_SECRET_WORDS_PER_ROW": 7,
+      "AUTH_SECRET_BITS_PER_WORD": 32,
+      "AUTH_SECRET_RANGE_BITS_COLUMNS": 224
+    },
+    "fri_parameters": {
+      "log_blowup": null,
+      "log_final_poly_len": null,
+      "max_log_arity": null,
+      "num_queries": null,
+      "commit_proof_of_work_bits": null,
+      "query_proof_of_work_bits": null,
+      "batch_proof_of_work_bits": null
+    },
+    "shared_config_generic_values": {
+      "LOG_BLOWUP": 3,
+      "NUM_QUERIES": 60,
+      "PROOF_OF_WORK_BITS": 20
+    },
+    "field_types": {
+      "F": "Goldilocks",
+      "EF": "BinomialExtensionField<Goldilocks, 2>"
+    },
+    "public_input_layout": {
+      "sender_address_fields": 4,
+      "transaction_hash_u32_limbs": 8,
+      "authorization_tag_fields": 4,
+      "total_public_values": 16
+    },
+    "secret_encoding": {
+      "bytes": 64,
+      "u32_limbs": 16,
+      "bits_per_limb": 32,
+      "entropy_claim": "Not inferred from serialized key length."
+    },
+    "source_markers": {
+      "hiding_merkle_mmcs": true,
+      "hiding_fri_pcs": true,
+      "os_rng": true,
+      "fresh_rng": true,
+      "air_constraints": true,
+      "secret_bit_constraints": true,
+      "secret_witness_augmentation": true
+    }
+  },
+  "source_checks": {
+    "fri_parameter_drift": [
+      "log_blowup: expected 4, found None",
+      "log_final_poly_len: expected 0, found None",
+      "max_log_arity: expected 1, found None",
+      "num_queries: expected 60, found None",
+      "commit_proof_of_work_bits: expected 0, found None",
+      "query_proof_of_work_bits: expected 20, found None",
+      "batch_proof_of_work_bits: expected 0, found None"
+    ],
+    "missing_source_files": [],
+    "missing_markers": []
+  },
+  "security_verdict": {
+    "nist_category_1": "NOT_ESTABLISHED",
+    "proven_fri_security_bits": null,
+    "quantum_security_bits": null,
+    "reason": "Implementation parameters alone do not establish FRI, QROM, hash, or end-to-end authorization security."
+  }
+}

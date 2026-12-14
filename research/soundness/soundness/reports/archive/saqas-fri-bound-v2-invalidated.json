@@ -1,0 +1,110 @@
+{
+  "assessment_status": "PRELIMINARY_CONDITIONAL_RESEARCH_ASSESSMENT",
+  "claim_boundary": "This report is a conditional FRI-subprotocol calculation. It is not an end-to-end SAQAS security level, a NIST evaluation, or a certification.",
+  "conditional_fri_rbr": {
+    "code_rate": 0.0625,
+    "configured_query_pow_bits": 20,
+    "delta": 0.7,
+    "delta_upper_exclusive": 0.7291666666666666,
+    "domain_size": 2048,
+    "eta": 0.020833333333333332,
+    "eta_upper_exclusive": 0.041666666666666664,
+    "field_domain_error_log2": -24.93347804598202,
+    "field_modulus": 18446744069414584321,
+    "field_term_dominates": true,
+    "grinding_applied_in_selected_scenario": true,
+    "inverse_error_exponent_bits": 24.93347804598202,
+    "m": 3,
+    "query_count": 60,
+    "query_error_log2_with_configured_grinding": -124.21793564997235,
+    "query_error_log2_without_grinding": -104.21793564997235,
+    "rbr_error_log2_upper_bound": -24.93347804598202,
+    "rbr_error_upper_bound": 3.120866647319067e-8,
+    "selected_query_error_log2": -124.21793564997235,
+    "status": "CONDITIONAL_FRI_RBR_THEOREM_INSTANTIATION",
+    "theorem": "Block and Tiwari, On the Concrete Security of Non-interactive FRI, IACR ePrint 2024/1161, Theorem 1",
+    "trace_height": 128,
+    "unverified_preconditions": [
+      "The deployed HidingFriPcs implementation must match the FRI protocol variant and theorem assumptions.",
+      "The actual FRI LDE domain must be trace_height * 2^log_blowup and the degree bound must equal trace_height.",
+      "Every false SAQAS authorization statement reaching FRI must induce an oracle at least delta-far from the relevant Reed-Solomon code; this AIR-to-proximity reduction is not established here.",
+      "The configured query proof-of-work must be the same query-phase grinding modeled by the theorem before its 2^-z factor is relied upon."
+    ]
+  },
+  "end_to_end_assessment": {
+    "air_to_fri_proximity_reduction": "OPEN",
+    "key_entropy_analysis": "OPEN",
+    "nist_category_1": "NOT_ESTABLISHED",
+    "poseidon2_quantum_cryptanalysis": "OPEN",
+    "post_quantum_security_bits": null,
+    "zero_knowledge_theorem": "NOT_ESTABLISHED"
+  },
+  "fiat_shamir": {
+    "bound": "epsilon_FS <= Q * epsilon_RBR + 3 * (Q^2 + 1) / 2^kappa",
+    "missing_inputs": [
+      "global adversary random-oracle query bound Q",
+      "exact random-oracle/transcript output length kappa",
+      "proof that the deployed transcript satisfies the theorem's BCS model"
+    ],
+    "reference": "Block and Tiwari, IACR ePrint 2024/1161, Lemma 1",
+    "status": "NOT_NUMERICALLY_EVALUATED"
+  },
+  "fri_parameters": {
+    "field_modulus": 18446744069414584321,
+    "log_blowup": 4,
+    "log_final_poly_len": 0,
+    "max_log_arity": 1,
+    "num_queries": 60,
+    "query_pow_bits": 20,
+    "trace_height": 128
+  },
+  "quantum_random_oracle_model": {
+    "reason": "The classical ROM/BCS expression is not a QROM theorem.",
+    "status": "NOT_ESTABLISHED"
+  },
+  "schema": "sahyadri.saqas.fri-assessment.v2",
+  "source_manifest": {
+    "git_branch": "research/dagknight-v0",
+    "git_head": "9ec0af376f95d01e274a9d97692eff5d7120a968",
+    "path": "reports/saqas-source-manifest.json",
+    "source_checks": {
+      "fri_parameter_drift": [],
+      "missing_markers": [],
+      "missing_source_files": []
+    },
+    "source_files": {
+      "Cargo.lock": {
+        "sha256": "b2992e8e0071b646ba996cd9243dc5df879ba86f6f6809cef83509e05574cd3b",
+        "size_bytes": 196707
+      },
+      "Cargo.toml": {
+        "sha256": "99b0fb44de9ff9b1b9e96228f9ac2aaaa63d08c23250a0fe5228b15b846ae9a3",
+        "size_bytes": 15976
+      },
+      "crypto/plonky3/Cargo.toml": {
+        "sha256": "c5fbf60b4aff697a4a6b81eb142695d3b70b64be3986828a4ebd7d9be4823e91",
+        "size_bytes": 2461
+      },
+      "crypto/plonky3/src/config.rs": {
+        "sha256": "91dfb36afecbc7b1dc408e51d47788fbf33eb4e05b2fc1b539c269ade3ff5b7d",
+        "size_bytes": 4995
+      },
+      "crypto/plonky3/src/signatureless_auth.rs": {
+        "sha256": "086e6476ab6e4c11ae0a0be740a273e9a66194f9deb03cb8527aff2ef89c979d",
+        "size_bytes": 49013
+      },
+      "crypto/plonky3/src/smt_stark/poseidon2_batch.rs": {
+        "sha256": "0145e1da2d9b286e9795890027ff81118c7071033cda35e374ad18ee11f1ebe4",
+        "size_bytes": 3966
+      }
+    },
+    "working_tree_dirty": true
+  },
+  "theorem_scenario": {
+    "apply_query_grinding": true,
+    "delta": 0.7,
+    "eta": 0.020833333333333332,
+    "m": 3
+  },
+  "title": "SAQAS Conditional FRI Soundness Assessment"
+}

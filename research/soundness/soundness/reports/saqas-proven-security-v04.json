@@ -1,0 +1,238 @@
+{
+  "air": {
+    "constraints": 2149,
+    "maximum_degree": 10,
+    "public_values": 16,
+    "width": 318,
+    "zk_constraint_degree": 11
+  },
+  "assessment_id": "SAQAS-SPA-2026-12-04-v0.4",
+  "batched_openings": {
+    "extension_field_coordinates_per_chunk": 2,
+    "formula": "2*(318+2) + 32*(2+2) + (2+2)",
+    "main_trace_hiding_columns": 2,
+    "main_trace_points": 2,
+    "main_trace_width": 318,
+    "num_batched_functions": 772,
+    "quotient_chunks": 32,
+    "quotient_hiding_columns_per_chunk": 2,
+    "randomization_hiding_columns": 2,
+    "randomization_polynomial_width": 2
+  },
+  "combined_model_result": {
+    "binding_regime": "ldr_m3",
+    "binding_term": "batch",
+    "ldr_m3_attained": 94.56666412,
+    "regime_selection": "max(udr_attained, ldr_m3_attained)",
+    "selected_security_bits": 94.56666412,
+    "udr_attained": 74.71245847
+  },
+  "extension_field_target_analysis": {
+    "base_field_log2_cardinality": 63.9999999996641,
+    "base_field_modulus": 18446744069414584321,
+    "base_field_name": "Goldilocks",
+    "constraints": 2149,
+    "current_extension_degree": 2,
+    "current_floor_bits": 127,
+    "extension_degree_floor_bits": {
+      "1": {
+        "extension_degree": 1,
+        "floor_bits": 63,
+        "log2_cardinality": 63.9999999996641
+      },
+      "2": {
+        "extension_degree": 2,
+        "floor_bits": 127,
+        "log2_cardinality": 127.9999999993282
+      },
+      "3": {
+        "extension_degree": 3,
+        "floor_bits": 191,
+        "log2_cardinality": 191.99999999899228
+      },
+      "4": {
+        "extension_degree": 4,
+        "floor_bits": 255,
+        "log2_cardinality": 255.9999999986564
+      }
+    },
+    "first_integer_extension_degree_that_clears_both_necessary_ali_targets": 3,
+    "ldr_m3_ali_bits_current": 112.12319531,
+    "ldr_m3_ali_field_bits_target_necessary_only": 142.87680469,
+    "ldr_m3_ali_gap_from_127_bits": 15.87680469,
+    "udr_ali_bits_current": 115.93055023,
+    "udr_ali_field_bits_target_necessary_only": 139.06944976742778,
+    "udr_ali_gap_from_127_bits": 12.069449767427784,
+    "warning": "Necessary ALI-only field-size targets; not sufficient for composite or end-to-end security. Degree-3 extension support, irreducibility, PCS compatibility and performance are not established.",
+    "zk_hiding_budget_check": {
+      "current_lde_mask_height": 128,
+      "degree_2_margin_rows": 0,
+      "degree_2_required_budget": 128,
+      "degree_3_margin_rows": -4,
+      "degree_3_required_budget": 132,
+      "degree_3_status": "INSUFFICIENT_WITH_CURRENT_MASK_GEOMETRY",
+      "formula": "2 * (extension_degree * main_trace_opening_points + num_queries)",
+      "interpretation": "A cubic extension cannot replace the quadratic extension with current masking geometry: it requires 132 rows while the current verifier mask height is 128. The hiding PCS/trace design must be changed and re-audited first.",
+      "main_trace_opening_points": 2,
+      "num_queries": 60
+    }
+  },
+  "fri_parameters": {
+    "batch_pow_bits": 0,
+    "commit_pow_bits": 0,
+    "extension_field": "Goldilocks quadratic extension",
+    "extension_field_floor_bits": 127,
+    "num_queries": 60,
+    "ood_pow_bits": 0,
+    "query_pow_bits": 20
+  },
+  "generated_at_utc": "2026-12-04T16:55:36.536774+00:00",
+  "geometry": {
+    "accounting_rule": {
+      "deep_ali_uses_air_trace_log2": 7,
+      "ldt_and_batch_use_fri_input_log2": 8,
+      "single_instance_shape_log_trace_length_cannot_represent_both": true
+    },
+    "air_trace_log2": 7,
+    "air_trace_rows": 128,
+    "binary_fold_rounds": 8,
+    "effective_committed_polynomial_domain": 256,
+    "final_fri_domain": 16,
+    "final_fri_log2": 4,
+    "fri_blowup": 16,
+    "fri_input_log2": 8,
+    "fri_lde_domain": 4096,
+    "fri_lde_log2": 12,
+    "fri_log_blowup": 4,
+    "max_log_arity": 1,
+    "quotient_chunk_domain": 128,
+    "quotient_chunks": 32
+  },
+  "limitations": [
+    "The split log=7 DEEP values are recorded but not re-executed by the included Python generator; add a second Rust term evaluation before calling the split ledger independently replayed",
+    "AIR-to-proximity reduction is not complete",
+    "Hiding PCS zero-knowledge theorem is not complete",
+    "Concrete Poseidon2-W8 classical and quantum cryptanalysis is not complete",
+    "Fiat-Shamir QROM reduction for the complete SAQAS transcript is not complete",
+    "Wallet secret minimum entropy is not established by its 64-byte encoding",
+    "Collision cap 128 is an explicit assumption",
+    "Complete unauthorized-authorization game and error composition are not established",
+    "NIST Category 1 is not established"
+  ],
+  "model": {
+    "collision_cap_bits": 128,
+    "collision_cap_status": "EXPLICIT_ASSUMPTION_NOT_CRYPTOGRAPHICALLY_ESTABLISHED",
+    "crate": "p3-security",
+    "model_kind": "proven UDR plus best-LDR composite",
+    "version": "0.8.0"
+  },
+  "model_lock_provenance": {
+    "package": "p3-security",
+    "path": "reports/saqas-model-Cargo.lock",
+    "sha256": "b2992e8e0071b646ba996cd9243dc5df879ba86f6f6809cef83509e05574cd3b",
+    "source": "production Cargo.lock copied by the v0.4 runner before temporary Cargo.lock substitution",
+    "version": "0.8.0"
+  },
+  "raw_p3_security_run_log8": {
+    "ldr_m3": {
+      "ali": 112.12319531,
+      "attained": 94.56666412,
+      "batch": 94.56666412,
+      "binding": "batch",
+      "collision_cap": 128.0,
+      "deep_ali": 110.1480802,
+      "ldt": 104.15725117
+    },
+    "udr": {
+      "ali": 115.93055023,
+      "attained": 74.71245847,
+      "batch": 105.40941295,
+      "binding": "ldt",
+      "collision_cap": 128.0,
+      "deep_ali": 113.95543512,
+      "ldt": 74.71245847
+    }
+  },
+  "reproduction": {
+    "generator_executes_rust": false,
+    "model_execution": {
+      "expected_numeric_values": [
+        115.93055023,
+        113.95543512,
+        74.71245847,
+        105.40941295,
+        112.12319531,
+        110.1480802,
+        104.15725117,
+        94.56666412
+      ],
+      "path": "reports/saqas-proven-model-run-v04-20261204T165536Z.txt",
+      "sha256": "1ec4d0ca06a632efa83c8d6e4a1f3b7c39448290d1108b6c1afc8fc1b147670e",
+      "status": "REPLAY_OUTPUT_CAPTURED_AND_VALUES_CHECKED",
+      "validated_expected_raw_model_terms": true
+    },
+    "notes": "Re-run source manifest and p3-security example locally before release. The optional transcript check verifies raw log=8 values; split DEEP values are term-level AIR-log=7 accounting.",
+    "production_parameters_changed": false,
+    "production_repository_modified": false,
+    "split_deep_recalculation_reexecuted": false
+  },
+  "schema": "sahyadri.saqas.proven_model_split_geometry.v0.4",
+  "source_identity": {
+    "manifest_top_level_keys": [
+      "assessment",
+      "generated_at_utc",
+      "implementation",
+      "missing_source_files",
+      "schema",
+      "security_verdict",
+      "source_checks",
+      "source_files",
+      "source_repository"
+    ],
+    "sha256": {
+      "fri_crate_manifest": "9daa7a69b0764a115342562de6ce1cdf357169b2a80f9dfe3823def122f9f140",
+      "lockfile": "7651c78ee1708fdfe5c1fbbb03f1b789bf4e2f22b73a580c420fc7fe7bd9af47",
+      "model_lockfile": "b2992e8e0071b646ba996cd9243dc5df879ba86f6f6809cef83509e05574cd3b",
+      "proven_report_example": "965d7dfb08134465bdcfe24c441ede7b5f72b3323dcf94c7817a053a5cdf64e1",
+      "root_manifest": "6738477632bab91e7b914364432ad16beca47eb8561cb236020d051252b09d7b",
+      "source_manifest": "abee9b174ab86d0a2b058516b8c9d6afc167a32c6101f6f893a81a91164c8418",
+      "source_manifest_generator": "26c1025dd2455fa5dd28fc2232d21da51213f10b46433dd411da6f843156db7a"
+    }
+  },
+  "split_deep_recalculation": {
+    "air_trace_log2": 7,
+    "python_generator_reexecutes_deep_formula": false,
+    "raw_log8_ldr_m3_deep": 110.1480802,
+    "raw_log8_udr_deep": 113.95543512,
+    "raw_p3_report_shape_log2": 8,
+    "recorded_log7_ldr_m3_deep": 111.14790945,
+    "recorded_log7_udr_deep": 114.95526437,
+    "status": "TERM_LEVEL_LOG7_VALUES_RECORDED; AUTOMATED_SECOND_RUST_EVALUATION_PENDING"
+  },
+  "split_geometry_terms": {
+    "ldr_m3": {
+      "ali": 112.12319531,
+      "attained": 94.56666412,
+      "batch": 94.56666412,
+      "binding": "batch",
+      "collision_cap": 128.0,
+      "deep_ali": 111.14790945,
+      "ldt": 104.15725117
+    },
+    "udr": {
+      "ali": 115.93055023,
+      "attained": 74.71245847,
+      "batch": 105.40941295,
+      "binding": "ldt",
+      "collision_cap": 128.0,
+      "deep_ali": 114.95526437,
+      "ldt": 74.71245847
+    }
+  },
+  "verdict": {
+    "end_to_end_security_claim": false,
+    "nist_category_1": "NOT_ESTABLISHED",
+    "rounded_bits": 94.57,
+    "source_derived_model_bits": 94.56666412
+  }
+}

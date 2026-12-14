@@ -1,0 +1,117 @@
+{
+  "assessment_id": "SAQAS-PQ1-D3-20261211T104644Z",
+  "cryptographic_inventory": {
+    "air_round_constants_builder_present": true,
+    "challenger": "DuplexChallenger<F, Perm, 8, 4>",
+    "fixed_builtin_poseidon2_present": true,
+    "full_rounds_per_half_declared": true,
+    "merkle_compression": "TruncatedPermutation<MmcsPerm, 2, 4, 8>",
+    "merkle_leaf_hasher": "PaddingFreeSponge<MmcsPerm, 8, 4, 4>",
+    "native_poseidon2_w8_present": true,
+    "partial_rounds_width8_declared": true,
+    "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-W8-FRI-V3",
+    "proof_envelope_v3_present": true,
+    "runtime_profile_source_sha256": "64dc26828ae6a7bcf7d6d05b2d87266d70a82839860411f256dca1be08fc86fd",
+    "sbox_degree_7_declared": true,
+    "shared_node_config_remains_d2": true
+  },
+  "document_status": "NON_CERTIFYING_RESEARCH_ASSESSMENT",
+  "generated_at_utc": "2026-12-11T10:46:44.850196+00:00",
+  "geometry": {
+    "air_constraints": 2149,
+    "air_max_constraint_degree": 10,
+    "base_field_modulus": 18446744069414584321,
+    "batch_combination_pow_bits": 0,
+    "collision_resistance_bits": 0,
+    "collision_resistance_status": "NOT_ESTABLISHED",
+    "extension_degree": 3,
+    "extension_type": "p3_field::extension::ExtField<p3_goldilocks::goldilocks::Goldilocks, 3, p3_field::extension::CubicTrinomial>",
+    "fri_commit_pow_bits": 0,
+    "fri_field_log2_cardinality_floor": 191,
+    "fri_log_blowup": 4,
+    "fri_log_final_poly_len": 0,
+    "fri_max_log_arity": 1,
+    "fri_num_queries": 60,
+    "fri_query_pow_bits": 20,
+    "has_main_next_row": "true",
+    "has_preprocessed_next_row": "false",
+    "hiding_commit_budget_rows": 126,
+    "hiding_open_budget_margin_rows": 124,
+    "hiding_two_point_open_budget_rows": 132,
+    "lookup_pow_bits": 0,
+    "main_width": 318,
+    "max_combo": 2,
+    "num_batched_functions": 840,
+    "ood_pow_bits": 0,
+    "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-W8-FRI-V3",
+    "public_values": 16,
+    "quotient_chunks": 32,
+    "random_codewords": 3,
+    "security_category": "NOT_ESTABLISHED",
+    "trace_height": 256,
+    "trace_log2": 8,
+    "zk_committed_trace_height": 512
+  },
+  "nist_pq_category_1": "NOT_ESTABLISHED",
+  "not_a_nist_certificate": true,
+  "overall_verdict": "NOT_ESTABLISHED",
+  "p3_security_model": {
+    "interpretation": "Zero is the model output with zero collision credit; it is not a claim that real-world security is zero.",
+    "transcript_sha256": "03cc23d8759b0fa3d97b6b984de8812df5755a222401b4512cf1c7e671181253",
+    "zero_collision_credit_composite_bits": 0.0
+  },
+  "profile": {
+    "base_field_declaration": [
+      "Goldilocks"
+    ],
+    "constants": {
+      "AUTH_TRACE_HEIGHT": 256,
+      "NUM_AUTH_PUBLIC_VALUES": 16,
+      "SIGNATURELESS_AUTH_FRI_BATCH_POW_BITS": 0,
+      "SIGNATURELESS_AUTH_FRI_COMMIT_POW_BITS": 0,
+      "SIGNATURELESS_AUTH_FRI_LOG_BLOWUP": 4,
+      "SIGNATURELESS_AUTH_FRI_LOG_FINAL_POLY_LEN": 0,
+      "SIGNATURELESS_AUTH_FRI_MAX_LOG_ARITY": 1,
+      "SIGNATURELESS_AUTH_FRI_NUM_QUERIES": 60,
+      "SIGNATURELESS_AUTH_FRI_QUERY_POW_BITS": 20,
+      "SIGNATURELESS_AUTH_FRI_RANDOM_CODEWORDS": 3
+    },
+    "extension_degree": 3,
+    "extension_type": "CubicTrinomialExtensionField<Goldilocks>",
+    "fri_parameters": {
+      "batch_proof_of_work_bits": 0,
+      "commit_proof_of_work_bits": 0,
+      "log_blowup": 4,
+      "log_final_poly_len": 0,
+      "max_log_arity": 1,
+      "num_queries": 60,
+      "query_proof_of_work_bits": 20
+    },
+    "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-W8-FRI-V3",
+    "proof_envelope": "SAQASV3"
+  },
+  "schema": "sahyadri.saqas.pq1_evidence_assessment.v1",
+  "scope_exclusions": [
+    "No O(1) DAG, Ashwa, DAGKnight, chain-recursion or shared node config source is modified by this patch.",
+    "This assessment does not constitute NIST validation, certification, or independent cryptographic review."
+  ],
+  "source_manifest": {
+    "node_git_head": "e78e909e16a07cf9ef7bcdd26e67c7176aeae954",
+    "sha256": "f8710f3852f062237eb538677f83485cb1d32a3eb9f95f4ebd8b8fbde6aaf080",
+    "source_file_count": 16
+  },
+  "tests": {
+    "native_fixed_poseidon2_parity": "PASS",
+    "signatureless_auth_tests_passed": 23,
+    "transcript_sha256": "99e36e45949b6209e1eca27a845a95369892be0127e9b3cac506949f9fd5ed18",
+    "zero_failed": true
+  },
+  "unresolved_security_obligations": [
+    "Independent classical and quantum collision/preimage analysis of the exact deployed Poseidon2-W8 Merkle leaf hash and compression construction.",
+    "Proof that the Fiat-Shamir transcript and its Poseidon2 challenger satisfy the required quantum random-oracle-model reduction for this exact protocol.",
+    "A complete AIR-to-proximity reduction linking every invalid authorization to the proximity condition used by the FRI theorem.",
+    "A complete hiding/zero-knowledge proof for the deployed HidingFriPcs and MerkleTreeHidingMmcs composition.",
+    "End-to-end key-entropy analysis, including the 12-word and 24-word mnemonic backup derivation routes and the generated-key route.",
+    "Independent review of error composition, domain separation, implementation and consensus verification paths."
+  ]
+}

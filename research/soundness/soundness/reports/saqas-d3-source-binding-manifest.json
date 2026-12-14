@@ -1,0 +1,202 @@
+{
+  "generated_at_utc": "2026-12-14T04:39:22.627844+00:00",
+  "geometry": {
+    "air_constraints": 2149,
+    "air_max_constraint_degree": 10,
+    "base_field_modulus": 18446744069414584321,
+    "batch_combination_pow_bits": 0,
+    "collision_resistance_bits": 0,
+    "collision_resistance_status": "NOT_ESTABLISHED",
+    "extension_degree": 3,
+    "extension_type": "p3_field::extension::ExtField<p3_goldilocks::goldilocks::Goldilocks, 3, p3_field::extension::CubicTrinomial>",
+    "fri_commit_pow_bits": 0,
+    "fri_field_log2_cardinality_floor": 191,
+    "fri_log_blowup": 4,
+    "fri_log_final_poly_len": 0,
+    "fri_max_log_arity": 1,
+    "fri_num_queries": 60,
+    "fri_query_pow_bits": 20,
+    "has_main_next_row": "true",
+    "has_preprocessed_next_row": "false",
+    "hiding_commit_budget_rows": 126,
+    "hiding_open_budget_margin_rows": 124,
+    "hiding_two_point_open_budget_rows": 132,
+    "lookup_pow_bits": 0,
+    "main_width": 318,
+    "max_combo": 2,
+    "num_batched_functions": 840,
+    "ood_pow_bits": 0,
+    "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-PCS-FS-V1",
+    "public_values": 16,
+    "quotient_chunks": 32,
+    "random_codewords": 3,
+    "security_category": "NOT_ESTABLISHED",
+    "trace_height": 256,
+    "trace_log2": 8,
+    "zk_committed_trace_height": 512
+  },
+  "geometry_transcript": {
+    "path": "/tmp/saqas_d3_security_geometry.txt",
+    "sha256": "0f79984ad6da09550339969a6f3132e2c6b63258049f1bf33e6b935ae99a741f"
+  },
+  "protocol_profile": {
+    "base_field_declaration": [
+      "Goldilocks"
+    ],
+    "constants": {
+      "AUTH_TRACE_HEIGHT": 256,
+      "NUM_AUTH_PUBLIC_VALUES": 16,
+      "SIGNATURELESS_AUTH_FRI_BATCH_POW_BITS": 0,
+      "SIGNATURELESS_AUTH_FRI_COMMIT_POW_BITS": 0,
+      "SIGNATURELESS_AUTH_FRI_LOG_BLOWUP": 4,
+      "SIGNATURELESS_AUTH_FRI_LOG_FINAL_POLY_LEN": 0,
+      "SIGNATURELESS_AUTH_FRI_MAX_LOG_ARITY": 1,
+      "SIGNATURELESS_AUTH_FRI_NUM_QUERIES": 60,
+      "SIGNATURELESS_AUTH_FRI_QUERY_POW_BITS": 20,
+      "SIGNATURELESS_AUTH_FRI_RANDOM_CODEWORDS": 3
+    },
+    "extension_degree": 3,
+    "extension_type": "CubicTrinomialExtensionField<Goldilocks>",
+    "fri_parameters": {
+      "batch_proof_of_work_bits": 0,
+      "commit_proof_of_work_bits": 0,
+      "log_blowup": 4,
+      "log_final_poly_len": 0,
+      "max_log_arity": 1,
+      "num_queries": 60,
+      "query_proof_of_work_bits": 20
+    },
+    "profile_id": "SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-PCS-FS-V1",
+    "proof_envelope": "SAQASV3"
+  },
+  "schema": "sahyadri.saqas.d3.source_binding_manifest.v1",
+  "security_assessment": {
+    "air_to_proximity_reduction_status": "NOT_ESTABLISHED",
+    "collision_resistance_credit_bits": null,
+    "collision_resistance_status": "NOT_ESTABLISHED",
+    "end_to_end_security_claim": false,
+    "fiat_shamir_qrom_status": "NOT_ESTABLISHED",
+    "nist_category_1": "NOT_ESTABLISHED",
+    "nist_category_3": "NOT_ESTABLISHED"
+  },
+  "source_checks": {
+    "extension_dimension_matches_random_codewords": true,
+    "field_cardinality_floor_matches_exact_integer_arithmetic": true,
+    "fri_parameters_match_production": true,
+    "hiding_budget_passes": true,
+    "missing_files": [],
+    "profile_matches_geometry": true
+  },
+  "source_files": {
+    "Cargo.lock": {
+      "sha256": "2d304aa61436a7ad8fba4e16ebb4391390e0775afb1e41f3f53e7a4178fc1992",
+      "size_bytes": 196814
+    },
+    "Cargo.toml": {
+      "sha256": "17c53574e1f24f3d34b81809723e8eb931e39ffe50a643a99c4e5fd7b937ff35",
+      "size_bytes": 15996
+    },
+    "consensus/core/src/tx.rs": {
+      "sha256": "b58a7b3773b059599a6e60623af781a594e27832147dcd5479afdd60add24a26",
+      "size_bytes": 46479
+    },
+    "consensus/src/pipeline/virtual_processor/block_validation.rs": {
+      "sha256": "0bfa559b80386c904557e9d66645f883350fdcad22d056bc6f4b4efc8110f34e",
+      "size_bytes": 24898
+    },
+    "consensus/src/pipeline/virtual_processor/did_changes.rs": {
+      "sha256": "44da28d3c1cdf316856cf927faff9edf81e9ac3c0c8729598290c3db2099c75c",
+      "size_bytes": 17520
+    },
+    "consensus/src/pipeline/virtual_processor/processor.rs": {
+      "sha256": "a83108a4d34da9b40217c11da7bc37a53eb37ada7cdf8f4aa1bb3e0328958b35",
+      "size_bytes": 195844
+    },
+    "consensus/src/processes/transaction_validator/tx_validation_in_account_context.rs": {
+      "sha256": "15a35d2c50eebce03d022bc2b3a1b2623de69721a19ea226e29ee872b38af9f8",
+      "size_bytes": 19470
+    },
+    "crypto/plonky3/Cargo.toml": {
+      "sha256": "8759dbc8583a4a9eb8ba446ed01f596814223a0145b6a354925e5b5e5f60b507",
+      "size_bytes": 2500
+    },
+    "crypto/plonky3/src/config.rs": {
+      "sha256": "91dfb36afecbc7b1dc408e51d47788fbf33eb4e05b2fc1b539c269ade3ff5b7d",
+      "size_bytes": 4995
+    },
+    "crypto/plonky3/src/lib.rs": {
+      "sha256": "2636bcd52c838429195b67327cf268372c46a9cfb170b9b7e7214df6bbcc65cb",
+      "size_bytes": 1755
+    },
+    "crypto/plonky3/src/signatureless_auth.rs": {
+      "sha256": "a231ecce0a004348af2537fff9698b05f3f72234c3b95c1bf4aefe92a8d4633e",
+      "size_bytes": 68541
+    },
+    "crypto/plonky3/src/smt_stark/poseidon2_batch.rs": {
+      "sha256": "0145e1da2d9b286e9795890027ff81118c7071033cda35e374ad18ee11f1ebe4",
+      "size_bytes": 3966
+    },
+    "wallet/core/src/account/variants/signatureless_stark.rs": {
+      "sha256": "e53612fc624238f9ee98c250c1049eb8c69eb9c268e95be0a4dfaca74f7061ff",
+      "size_bytes": 5574
+    },
+    "wallet/core/src/shamir_backup.rs": {
+      "sha256": "c7282b6eeb9d09dfb7db717cc0fdde9f1d3e0c8cb17649ef0a7c5704e86ccc81",
+      "size_bytes": 30332
+    },
+    "wallet/core/src/storage/keydata/data.rs": {
+      "sha256": "76a05c68a8461a9bb8a5ac0d68331a797a95b0cf5094661c2473a1f06f35a232",
+      "size_bytes": 19221
+    },
+    "wallet/core/src/wallet/mod.rs": {
+      "sha256": "2797a600f1ed4febedd1bfaf7e24f531d119a173d3651221e3e1eef857615f8f",
+      "size_bytes": 91818
+    }
+  },
+  "source_repository": {
+    "git_branch": "research/dagknight-v0",
+    "git_head": "cc334138a3ce0299e099e406a40b042817239a2d",
+    "git_status": [
+      "M crates/sahyadri-fri-binius/src/fri.rs",
+      " M crypto/dhara/research/BASELINE.md",
+      " M crypto/dhara/src/field/mod.rs",
+      " M crypto/dhara/src/sumcheck/mod.rs",
+      " M crypto/plonky3/src/chain_recursion.rs",
+      " M crypto/plonky3/src/signatureless_auth.rs",
+      " M vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover.rs",
+      "?? crypto/dhara/src/field/gf128.rs",
+      "?? crypto/plonky3/src/chain_recursion.rs.backup_dag_previous_tip_binding_20261213_145221",
+      "?? crypto/plonky3/src/chain_recursion.rs.backup_o1_verifier_mismatch_diagnostic_20261211",
+      "?? crypto/plonky3/src/chain_recursion.rs.backup_v32_pin_archive_composition_20261211",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_before_sha3_removal_20261213_151543",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_before_sha3_source_restore_20261211_173758",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_c2_public_api_test_20261213_144919",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_challenger_compat_20261211_195822",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_detached_verifier_process_20261213_115324",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_duplicate_drop_20261213_112728",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_profile_id_assertion_20261211_203607",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_saqas_c2_production_api_20261213_121433",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_saqas_sha3_batch_proof_wire_20261213_100947",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_saqas_sha3_pcs_20261211_173013",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_saqas_sha3_trusted_verifier_20261213_103321",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_saqas_sha3_verifier_artifact_20261213_111045",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_auth_base_field_20261211_200027",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_auth_circuit_proof_20261211_195401",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_compile_fix_20261211_173611",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_extension_challenge_20261211_174833",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_extension_type_fix_20261211_174935",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_mask_height_statement_20261211_201157",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_merkle_challenger_20261211_174405",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_sample_test_20261211_175612",
+      "?? crypto/plonky3/src/signatureless_auth.rs.backup_sha3_test_compile_fix_20261211_175444",
+      "?? sahyadri-genesis-o1.sh",
+      "?? sahyadri-o1.sh",
+      "?? vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover.rs.backup_before_sha3_removal_20261213_151543",
+      "?? vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover.rs.backup_preserve_alu_variant_20261213_113536",
+      "?? vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover.rs.backup_saqas_sha3_verifier_artifact_20261213_111045",
+      "?? vendor/plonky3-recursion-sahyadri/circuit-prover/src/batch_stark_prover/keccak.rs.backup_goldilocks_d3_keccak_preprocessor_20261211_194014"
+    ],
+    "path": "/home/surajdatir/sahyadri-final/sahyadri",
+    "working_tree_dirty": true
+  }
+}

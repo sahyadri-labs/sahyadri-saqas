@@ -1,0 +1,46 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running `target/debug/examples/saqas_d3_source_bound_report /home/surajdatir/sahyadri-saqas-soundness/reports/saqas-d3-source-binding-manifest.json`
+SAQAS D3 SOURCE-BOUND UDR/LDR QUERY SWEEP
+Manifest: /home/surajdatir/sahyadri-saqas-soundness/reports/saqas-d3-source-binding-manifest.json
+Profile: SAQAS-GOLDILOCKS-D3-POSEIDON2-AIR-SHA3-PCS-FS-V1
+Committed trace height: 512 (log2=9)
+FRI field floor bits: 191
+AIR constraints: 2149
+Quotient chunks: 32
+Batched functions: 840
+FRI batch-combination grinding: 0
+Collision resistance input: 0 bits of credit (NOT ESTABLISHED)
+
+========== QUERY COUNT 60 ==========
+trace_mask_height=256
+hiding_one_point_budget=126
+hiding_two_point_budget=132
+hiding_compatible=true
+
+========== UNIQUE DECODING ==========
+Regime: UniqueDecoding
+  air-composition          179.93055023 bits
+  deep-ali                 176.95552050 bits
+  low-degree-test          74.73234171 bits
+  batch-combination        168.28747300 bits
+  commitment-collision     0.00000000 bits
+Binding term with zero collision credit: commitment-collision (0.00000000 bits)
+
+========== LIST DECODING ==========
+Regime: ListDecoding { m: 256 }
+  air-composition          169.92773522 bits
+  deep-ali                 166.95270548 bits
+  low-degree-test          139.83109906 bits
+  batch-combination        138.86116993 bits
+  commitment-collision     0.00000000 bits
+Binding term with zero collision credit: commitment-collision (0.00000000 bits)
+UDR_CORE_BINDING_BITS=74.73234171
+UDR_CORE_128_BIT_PASS=false
+LDR_CORE_BINDING_BITS=138.86116993
+LDR_CORE_128_BIT_PASS=true
+ZERO_COLLISION_COMPOSITE_BITS=0.00000000
+FULL_SAQAS_SECURITY=NOT_ESTABLISHED
+
+NOTE: Core UDR/LDR values exclude the unestablished collision term.
+NOTE: A query count that fails the hiding budget is not production-admissible.
+NOTE: Fiat-Shamir QROM and end-to-end authorization reductions remain separate obligations.

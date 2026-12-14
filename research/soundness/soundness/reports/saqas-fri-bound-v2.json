@@ -1,0 +1,7 @@
+{
+  "schema": "sahyadri.saqas.superseded-report.v1",
+  "assessment_status": "SUPERSEDED_INVALID_THEOREM_PRECONDITION",
+  "superseded_by": "reports/saqas-fri-bound-v3.json",
+  "reason": "The previous v2 numerical result omitted the cited paper's RS-code condition k <= n/2. Under the working tuple d0=128=2^7 and |L0|=2048=2^11, k=7 > n/2=5.5. The archived v2 value is not a valid theorem bound.",
+  "archived_original_report": "reports/archive/saqas-fri-bound-v2-invalidated.json"
+}

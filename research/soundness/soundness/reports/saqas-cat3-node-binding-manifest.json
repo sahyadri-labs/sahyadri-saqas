@@ -1,0 +1,146 @@
+{
+  "schema": "sahyadri.saqas.cat3-node-binding-manifest.v1",
+  "generated_at_utc": "2026-12-11T05:51:09.900739+00:00",
+  "source_repository": {
+    "path": "/home/surajdatir/sahyadri-final/sahyadri",
+    "git_head": "9575f8c9a10cb33c88283232057d70bb0d550769",
+    "git_branch": "research/dagknight-v0",
+    "working_tree_dirty": true,
+    "git_status": [
+      "M consensus/src/pipeline/virtual_processor/chain_proof.rs",
+      " M consensus/src/processes/ashwa/daa.rs",
+      " M consensus/src/processes/dagknight/order_dag.rs",
+      " M crypto/plonky3/src/account_state_circuit.rs",
+      " M crypto/plonky3/src/chain_recursion.rs",
+      " M crypto/plonky3/src/signatureless_auth.rs",
+      " M sahyadri-miner/Cargo.lock",
+      " M sahyadri-miner/Cargo.toml",
+      " M sahyadri-miner/src/cli.rs",
+      " M sahyadri-miner/src/client.rs",
+      " M sahyadri-miner/src/main.rs"
+    ]
+  },
+  "protocol_profile": {
+    "profile_id": "SAQAS-GOLDILOCKS-D2-POSEIDON2-W8-FRI-V2",
+    "fri_parameters": {
+      "log_blowup": 4,
+      "log_final_poly_len": 0,
+      "max_log_arity": 1,
+      "num_queries": 60,
+      "commit_proof_of_work_bits": 0,
+      "query_proof_of_work_bits": 20,
+      "batch_proof_of_work_bits": 0
+    },
+    "constants": {
+      "AUTH_TRACE_HEIGHT": 128,
+      "NUM_AUTH_PUBLIC_VALUES": 16,
+      "SIGNATURELESS_AUTH_FRI_LOG_BLOWUP": 4,
+      "SIGNATURELESS_AUTH_FRI_LOG_FINAL_POLY_LEN": 0,
+      "SIGNATURELESS_AUTH_FRI_MAX_LOG_ARITY": 1,
+      "SIGNATURELESS_AUTH_FRI_NUM_QUERIES": 60,
+      "SIGNATURELESS_AUTH_FRI_COMMIT_POW_BITS": 0,
+      "SIGNATURELESS_AUTH_FRI_QUERY_POW_BITS": 20,
+      "SIGNATURELESS_AUTH_FRI_BATCH_POW_BITS": 0
+    },
+    "base_field_declaration": [
+      "Goldilocks"
+    ],
+    "extension_field_declaration": [
+      "BinomialExtensionField<Goldilocks, 2>"
+    ]
+  },
+  "source_files": {
+    "Cargo.toml": {
+      "sha256": "99b0fb44de9ff9b1b9e96228f9ac2aaaa63d08c23250a0fe5228b15b846ae9a3",
+      "size_bytes": 15976
+    },
+    "Cargo.lock": {
+      "sha256": "b92ec6f50e57efdb917ed2fcf64959b05566afa2c5f6921f0506a71cc2201965",
+      "size_bytes": 196716
+    },
+    "crypto/plonky3/Cargo.toml": {
+      "sha256": "8759dbc8583a4a9eb8ba446ed01f596814223a0145b6a354925e5b5e5f60b507",
+      "size_bytes": 2500
+    },
+    "crypto/plonky3/src/lib.rs": {
+      "sha256": "9728dddfa14fe1130d930941e964deb9340ce6bb69d150bb648220f5a604f9f1",
+      "size_bytes": 1755
+    },
+    "crypto/plonky3/src/signatureless_auth.rs": {
+      "sha256": "b71bd35e8c972f2dc00c18d7e9cd17465c10ef132f63e6f3ea5d8d178d060822",
+      "size_bytes": 50652
+    },
+    "crypto/plonky3/src/config.rs": {
+      "sha256": "91dfb36afecbc7b1dc408e51d47788fbf33eb4e05b2fc1b539c269ade3ff5b7d",
+      "size_bytes": 4995
+    },
+    "crypto/plonky3/src/smt_stark/poseidon2_batch.rs": {
+      "sha256": "0145e1da2d9b286e9795890027ff81118c7071033cda35e374ad18ee11f1ebe4",
+      "size_bytes": 3966
+    },
+    "consensus/core/src/tx.rs": {
+      "sha256": "b58a7b3773b059599a6e60623af781a594e27832147dcd5479afdd60add24a26",
+      "size_bytes": 46479
+    },
+    "consensus/src/processes/transaction_validator/tx_validation_in_account_context.rs": {
+      "sha256": "15a35d2c50eebce03d022bc2b3a1b2623de69721a19ea226e29ee872b38af9f8",
+      "size_bytes": 19470
+    },
+    "consensus/src/pipeline/virtual_processor/block_validation.rs": {
+      "sha256": "0bfa559b80386c904557e9d66645f883350fdcad22d056bc6f4b4efc8110f34e",
+      "size_bytes": 24898
+    },
+    "consensus/src/pipeline/virtual_processor/processor.rs": {
+      "sha256": "f4e819e01b15bf36d1710da7240d89c4353cee9a968c80fb949d7addcc1de0c9",
+      "size_bytes": 196097
+    },
+    "consensus/src/pipeline/virtual_processor/did_changes.rs": {
+      "sha256": "44da28d3c1cdf316856cf927faff9edf81e9ac3c0c8729598290c3db2099c75c",
+      "size_bytes": 17520
+    },
+    "wallet/core/src/wallet/mod.rs": {
+      "sha256": "2797a600f1ed4febedd1bfaf7e24f531d119a173d3651221e3e1eef857615f8f",
+      "size_bytes": 91818
+    },
+    "wallet/core/src/shamir_backup.rs": {
+      "sha256": "c7282b6eeb9d09dfb7db717cc0fdde9f1d3e0c8cb17649ef0a7c5704e86ccc81",
+      "size_bytes": 30332
+    },
+    "wallet/core/src/storage/keydata/data.rs": {
+      "sha256": "76a05c68a8461a9bb8a5ac0d68331a797a95b0cf5094661c2473a1f06f35a232",
+      "size_bytes": 19221
+    },
+    "wallet/core/src/account/variants/signatureless_stark.rs": {
+      "sha256": "e53612fc624238f9ee98c250c1049eb8c69eb9c268e95be0a4dfaca74f7061ff",
+      "size_bytes": 5574
+    }
+  },
+  "missing_source_files": [],
+  "implementation_markers": {
+    "profile_id_declared": true,
+    "named_fri_constants": true,
+    "consensus_transaction_verifier": true,
+    "block_validation_calls_deterministic_filter": true,
+    "virtual_processor_filters_stark_transactions": true,
+    "did_signatureless_verifier": true,
+    "generated_secret_uses_os_rng": true,
+    "mnemonic_derivation_uses_pbkdf2": true,
+    "mnemonic_derivation_uses_hkdf": true,
+    "transaction_hash_binds_network_domain": true,
+    "signatureless_secret_is_zeroized": true,
+    "poseidon2_configuration_present": true
+  },
+  "source_checks": {
+    "missing_files": [],
+    "missing_markers": [],
+    "fri_parameters_complete": true
+  },
+  "security_verdict": {
+    "category_1": "NOT_ESTABLISHED",
+    "category_3": "NOT_ESTABLISHED",
+    "category_5": "NOT_ESTABLISHED",
+    "current_historical_model_bits": 94.56666412,
+    "cat3_target": "AES-192 key-search reference",
+    "end_to_end_security_claim": false
+  }
+}
