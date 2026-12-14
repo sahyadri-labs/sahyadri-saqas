@@ -1,0 +1,33 @@
+   Compiling sahyadri-saqas v0.1.0 (/home/surajdatir/sahyadri-saqas)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.69s
+     Running unittests src/lib.rs (target/debug/deps/sahyadri_saqas-42eacc5951cf1c22)
+
+running 26 tests
+test signatureless_auth::signatureless_sha3_hash_tests::leaf_and_internal_node_hashes_are_domain_separated ... ok
+test signatureless_auth::signatureless_sha3_hash_tests::packed_sha3_field_hash_matches_independent_scalar_lanes ... ok
+test signatureless_auth::signatureless_sha3_hash_tests::sha3_fiat_shamir_challenger_clone_stays_in_sync ... ok
+test signatureless_auth::tests::test_air_rejects_boolean_but_incorrect_secret_witness ... ok
+test signatureless_auth::tests::test_air_rejects_non_boolean_secret_witness_bit ... ok
+test signatureless_auth::tests::test_bounded_envelope_roundtrip_and_trailing_rejection ... ok
+test signatureless_auth::tests::test_emit_source_derived_security_geometry ... ok
+test signatureless_auth::tests::test_injective_encoding_distinguishes_last_bytes ... ok
+test signatureless_auth::tests::test_injective_u32_encoding_roundtrips ... ok
+test signatureless_auth::tests::test_malformed_inner_proof_returns_error ... ok
+test signatureless_auth::tests::test_named_signatureless_profile_parameters ... ok
+test signatureless_auth::tests::test_native_poseidon2_matches_fixed_builtin_vectors ... ok
+test signatureless_auth::tests::test_rejects_cross_account_replay ... ok
+test signatureless_auth::tests::test_rejects_empty_inner_proof ... ok
+test signatureless_auth::tests::test_rejects_oversized_inner_proof_before_deserialization ... ok
+test signatureless_auth::tests::test_rejects_oversized_outer_envelope_before_decode ... ok
+test signatureless_auth::tests::test_rejects_tampered_last_transaction_byte ... ok
+test signatureless_auth::tests::test_rejects_tampered_middle_transaction_byte ... ok
+test signatureless_auth::tests::test_rejects_tampered_sender_address ... ok
+test signatureless_auth::tests::test_rejects_tampered_tx_hash ... ok
+test signatureless_auth::tests::test_rejects_wrong_magic_and_version ... ok
+test signatureless_auth::tests::test_rejects_wrong_secret_key ... ok
+test signatureless_auth::tests::test_repeated_proofs_use_fresh_hiding_randomness ... ok
+test signatureless_auth::tests::test_trace_stage_order_and_all_input_limbs ... ok
+test signatureless_auth::tests::test_u32_decoder_rejects_non_u32_field ... ok
+test signatureless_auth::tests::test_valid_signatureless_auth_roundtrip ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 275.69s
